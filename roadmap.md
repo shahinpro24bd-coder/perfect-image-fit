@@ -3,7 +3,7 @@
 - [x] Seamless admin system brought into this project (dashboard, page editor, requests, records, login)
 - [x] DUS website content: 10 services, Total Achievements, hospitals, partners, activities slider, Visitors page, council photos
 - [x] Admin: add boxes anywhere, extra photos on any image, easy list editors (services, counters, activities, visitors, partners, council)
-- [ ] Owner creates the admin account on the Admin sign-in page (first-time setup) right away
+- [x] Admin account created (username admin), sign-in, saving and photo upload checked
 - [ ] Owner re-uploads earlier saved edits/photos (old saved content was not in the zip)
 - [x] Photos fit on PC and mobile (faces kept in frame, very wide photos shown whole)
 - [ ] Owner supplies confirmed counter numbers and real council photos (enter in Admin → Achievements / Partners & Council)
