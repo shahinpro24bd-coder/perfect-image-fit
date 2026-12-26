@@ -1,3 +1,10 @@
+-- DUS website schema: tables, RLS policies, admin role, media bucket.
+-- Apply once on the new Supabase project (SQL editor or supabase db push).
+
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('site-media', 'site-media', false)
+ON CONFLICT (id) DO NOTHING;
+
 CREATE TYPE public.app_role AS ENUM ('admin');
 
 CREATE TABLE public.user_roles (
