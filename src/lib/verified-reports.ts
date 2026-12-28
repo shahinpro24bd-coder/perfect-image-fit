@@ -13,7 +13,7 @@ export const realPhotos = {
   kishoreganj: { image: "/media/dus-kishoreganj-lions-camp-2017.jpg", alt: "Eye examinations at the free eye camp organised by DUS and Lions Club of Dhaka Imperial in Kishoreganj, February 2017", credit: "NTV Online", url: "https://www.ntvbd.com/bangladesh/113107/কিশোরগঞ্জে-বিনামূল্যে-চক্ষুশিবির", date: "18 February 2017" },
   itnaScreening: { image: "/media/dus-itna-cataract-screening-2025.jpg", alt: "DUS volunteers registering patients for free cataract surgery at Laimpasha High School, Itna, May 2025", credit: "NTV Online", url: "https://www.ntvbd.com/bangladesh/news-1558465", date: "18 May 2025" },
   baniachong: { image: "/media/dus-baniachong-examination-2025.jpg", alt: "Prof. Dr. Md. Shaheen Reza Chowdhury examining a woman's eyes at the Baniachong eye camp, Habiganj, June 2025", credit: "Shaistaganjer Bani", url: "https://shaistaganjerbani.com/বানিয়াচংয়ে-বিনামূল্যে/", date: "12 June 2025" },
-  baniachongStage: { image: "/media/dus-baniachong-discussion-2025.jpg", alt: "Discussion meeting at the opening of the DUS-supervised Baniachong eye camp and cataract operation camping, June 2025", credit: "Shyamal Sylhet", url: "https://www.shyamalsylhet.net/news/128038", date: "12 June 2025" },
+  baniachongStage: { image: "/media/dus-baniachong-discussion-2025.jpg", alt: "Discussion meeting at the opening of the DUS-supervised Baniachong eye camp and cataract operation camp, June 2025", credit: "Shyamal Sylhet", url: "https://www.shyamalsylhet.net/news/128038", date: "12 June 2025" },
   baniachongEye: { image: "/media/dus-baniachong-eye-test-2025.jpg", alt: "An elderly man's eyes being tested at the Baniachong free eye camp funded by Dutch-Bangla Bank, June 2025", credit: "Sylhet Voice 24", url: "https://sylhetvoice24.com/news/882", date: "12 June 2025" },
   child: { image: "/media/dus-ashtagram-child-examination-2025.jpg", alt: "The DUS founder examining a young child's eyes at the Ashtagram free eye camp, 5 December 2025", credit: "Daily Eaibangla", url: "https://dailyeaibangla.com/সারাদেশ/অষ্টগ্রামে-স্বতন্ত্র-প্র/", date: "5 December 2025" },
   mithamoinCamp: { image: "/media/dus-mithamoin-camp-2025.jpg", alt: "Patients being examined at the free eye camp led by Prof. Dr. Shaheen Reza Chowdhury in Mithamoin, December 2025", credit: "Kalerdarpan24", url: "https://kalerdarpan24.com/2025/12/07/মিঠামইনে-স্বতন্ত্র-প্রার/", date: "7 December 2025" },
@@ -72,7 +72,7 @@ export const verifiedReports: VerifiedReport[] = [
   {
     id: "baniachong-2025", date: "12 June 2025", source: "Shaistaganjer Bani", url: "https://shaistaganjerbani.com/বানিয়াচংয়ে-বিনামূল্যে/",
     title: "Eye Camp & Cataract Camping In Baniachong", photo: "baniachong",
-    summary: "Local reports from Habiganj describe a free eye camp, cataract screening and operation camping in Baniachong, funded by Dutch-Bangla Bank PLC, supervised by DUS Dhaka and organised by the volunteer group Manobik Baniachong. Prof. Dr. Md. Shaheen Reza Chowdhury attended as DUS's Executive Director.",
+    summary: "Local reports from Habiganj describe a free eye camp, cataract screening and operation camp in Baniachong, funded by Dutch-Bangla Bank PLC, supervised by DUS Dhaka and organised by the volunteer group Manobik Baniachong. Prof. Dr. Md. Shaheen Reza Chowdhury attended as DUS's Executive Director.",
     metrics: [{ value: "Dutch-Bangla", label: "Camp funding", kind: "programme" }, { value: "Habiganj", label: "District", kind: "programme" }],
   },
   {

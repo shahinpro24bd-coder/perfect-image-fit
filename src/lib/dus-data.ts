@@ -92,7 +92,7 @@ export const defaultServices: ServiceItem[] = [
     "image": "/media/dus-itna-cataract-screening-2025.jpg",
     "title": "Free Cataract Surgery",
     "summary": "Free cataract operations with lens, supported by our Strong Partners and done at three partner eye hospitals.",
-    "intro": "Cataract is the biggest cause of blindness in Bangladesh, and a simple operation can cure it. Dristy Unnayan Sangstha (DUS) Dhaka arranges free cataract surgery with lens for poor patients at DUS Eye Hospital (Mohammadpur), Lions Eye Hospital (Agargaon) and Dr Shahid Eye Hospital (Habigonj).",
+    "intro": "Cataract is the biggest cause of blindness in Bangladesh, and a simple operation can cure it. Dristy Unnayan Sangstha (DUS) Dhaka arranges free cataract surgery with lens for poor patients at DUS Eye Hospital (Mohammadpur), Lions Eye Hospital (Agargaon) and Dr Shahid Eye Hospital (Habiganj).",
     "items": [
       "Free cataract operation with lens (IOL)",
       "Done at DUS Eye Hospital, Lions Eye Hospital and Dr Shahid Eye Hospital",
@@ -145,7 +145,7 @@ export const defaultServices: ServiceItem[] = [
     "faqs": [
       {
         "q": "Where is the surgery done?",
-        "a": "DUS Eye Hospital (Mohammadpur, Dhaka), Lions Eye Hospital (Agargaon, Dhaka) or Dr Shahid Eye Hospital (Habigonj). Call 01611-150748 to apply."
+        "a": "DUS Eye Hospital (Mohammadpur, Dhaka), Lions Eye Hospital (Agargaon, Dhaka) or Dr Shahid Eye Hospital (Habiganj). Call 01611-150748 to apply."
       },
       {
         "q": "Is the lens included?",
@@ -807,7 +807,7 @@ export const defaultHospitals: HospitalItem[] = [
   {
     "name": "DUS Eye Hospital",
     "location": "Mohammadpur, Dhaka",
-    "address": "House 4, Road 4, Chaduddan, Mohammadpur, Dhaka, 2nd floor",
+    "address": "House 4, Road 4, Chand Uddan, Mohammadpur, Dhaka, 2nd floor",
     "value": ""
   },
   {
@@ -818,8 +818,8 @@ export const defaultHospitals: HospitalItem[] = [
   },
   {
     "name": "Dr Shahid Eye Hospital",
-    "location": "Habigonj",
-    "address": "Old Hospital Road, Habigonj",
+    "location": "Habiganj",
+    "address": "Old Hospital Road, Habiganj",
     "value": ""
   }
 ];
@@ -838,7 +838,7 @@ export const defaultActivities: ActivityItem[] = [
     "date": "5 December 2025",
     "place": "Ashtagram, Kishoreganj",
     "title": "Free Eye Camp In Ashtagram",
-    "text": "Eye specialists examined patients at the Ashtagram free eye camp, gave spectacles and medicines, and selected cataract patients for free surgery at Dr Shahid Eye Hospital, Habigonj.",
+    "text": "Eye specialists examined patients at the Ashtagram free eye camp, gave spectacles and medicines, and selected cataract patients for free surgery at Dr Shahid Eye Hospital, Habiganj.",
     "credit": "The Bangladesh Today"
   },
   {
@@ -852,9 +852,9 @@ export const defaultActivities: ActivityItem[] = [
   {
     "image": "/media/dus-baniachong-examination-2025.jpg",
     "date": "12 June 2025",
-    "place": "Baniachong, Habigonj",
+    "place": "Baniachong, Habiganj",
     "title": "Eye Camp & Cataract Screening In Baniachong",
-    "text": "A free eye camp, cataract screening and operation camping in Baniachong, funded by Dutch-Bangla Bank PLC and supervised by Dristy Unnayan Sangstha (DUS) Dhaka.",
+    "text": "A free eye camp, cataract screening and operation camp in Baniachong, funded by Dutch-Bangla Bank PLC and supervised by Dristy Unnayan Sangstha (DUS) Dhaka.",
     "credit": "Shaistaganjer Bani"
   },
   {
@@ -908,7 +908,7 @@ export const defaultVisitors: VisitorItem[] = [
     "image": "/media/dus-baniachong-discussion-2025.jpg",
     "date": "12 June 2025",
     "title": "Opening Discussion In Baniachong",
-    "text": "The discussion meeting at the opening of the Baniachong eye camp and cataract operation camping, supervised by Dristy Unnayan Sangstha (DUS) Dhaka."
+    "text": "The discussion meeting at the opening of the Baniachong eye camp and cataract operation camp, supervised by Dristy Unnayan Sangstha (DUS) Dhaka."
   },
   {
     "image": "/media/dus-itna-cataract-screening-2025.jpg",
@@ -920,7 +920,7 @@ export const defaultVisitors: VisitorItem[] = [
     "image": "/media/dus-founder-patients-2025.jpg",
     "date": "May 2025",
     "title": "With Patients In The Haor Region",
-    "text": "The Founder of Dristy Unnayan Sangstha (DUS) Dhaka with patients during eye-care work in the haor districts of Kishoreganj, Habigonj and Sunamganj."
+    "text": "The Founder of Dristy Unnayan Sangstha (DUS) Dhaka with patients during eye-care work in the haor districts of Kishoreganj, Habiganj and Sunamganj."
   },
   {
     "image": "/media/dus-mithamoin-workshop-certificate-2026.jpg",
@@ -1066,7 +1066,7 @@ export const defaultFaqs: { q: string; a: string }[] = [
   },
   {
     "q": "Which hospitals do the surgery?",
-    "a": "DUS Eye Hospital (Mohammadpur, Dhaka), Lions Eye Hospital (Agargaon, Dhaka) and Dr Shahid Eye Hospital (Habigonj)."
+    "a": "DUS Eye Hospital (Mohammadpur, Dhaka), Lions Eye Hospital (Agargaon, Dhaka) and Dr Shahid Eye Hospital (Habiganj)."
   },
   {
     "q": "How can I become a member or volunteer?",
@@ -1087,7 +1087,7 @@ export const contactCards: ContactCard[] = [
   {
     "tag": "Eye Hospital",
     "name": "DUS Eye Hospital",
-    "address": "House 4, Road 4, Chaduddan, Mohammadpur, Dhaka, 2nd floor"
+    "address": "House 4, Road 4, Chand Uddan, Mohammadpur, Dhaka, 2nd floor"
   },
   {
     "tag": "Eye Hospital",
@@ -1097,6 +1097,6 @@ export const contactCards: ContactCard[] = [
   {
     "tag": "Eye Hospital",
     "name": "Dr Shahid Eye Hospital",
-    "address": "Old Hospital Road, Habigonj"
+    "address": "Old Hospital Road, Habiganj"
   }
 ];
