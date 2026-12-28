@@ -42,38 +42,96 @@
   .hero-nav .hero-arrow { display: none; }
 }
 
-/* Services — clean engineering cards (hover keeps: image reveal, dark overlay, white text, expanding button) */
-.svc-card { position: relative; display: block; height: 100%; min-height: 380px; overflow: hidden; background: #fff; border: 1px solid #ececec; color: var(--dark); text-decoration: none; transition: border-color .5s, box-shadow .5s, transform .5s; }
-.svc-card::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: var(--primary); z-index: 4; transition: width .6s ease; }
-.svc-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); transition: opacity .6s ease, transform 1.2s ease; }
-.svc-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,20,.55) 0%, rgba(20,20,20,.88) 100%); opacity: 0; transition: opacity .5s; z-index: 1; }
-.svc-grid { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .6; transition: opacity .5s;
-  background-image: linear-gradient(rgba(26,111,209,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(26,111,209,.08) 1px, transparent 1px);
-  background-size: 28px 28px; mask-image: linear-gradient(135deg, #000 0%, transparent 55%); -webkit-mask-image: linear-gradient(135deg, #000 0%, transparent 55%); }
-.svc-body { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; padding: 2.5rem 2.25rem; }
-.svc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 2rem; }
-.svc-icon { width: 68px; height: 68px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--primary); background: rgba(26,111,209,.1); border: 1px solid rgba(26,111,209,.25); transition: .5s; }
-.svc-num { font-family: "Teko", sans-serif; font-size: 3.4rem; line-height: .8; font-weight: 500; color: transparent; -webkit-text-stroke: 1px rgba(37,37,37,.18); transition: .5s; }
-.svc-title { font-size: 1.85rem; margin-bottom: .75rem; color: var(--dark); transition: color .5s; }
-.svc-text { color: #6b6b6b; margin-bottom: 1.75rem; line-height: 1.7; transition: color .5s; }
-.svc-more { margin-top: auto; padding-top: 1.25rem; border-top: 1px dashed rgba(37,37,37,.15); transition: border-color .5s; }
-.svc-more-btn { display: inline-flex; align-items: center; height: 42px; width: 42px; overflow: hidden; white-space: nowrap; background: var(--primary); color: #fff; transition: width .5s ease; }
-.svc-more-btn i { flex: 0 0 42px; text-align: center; font-size: .85rem; transition: transform .5s; }
-.svc-more-btn em { font-style: normal; font-family: "Teko", sans-serif; font-size: 1.1rem; letter-spacing: 1px; text-transform: uppercase; padding-right: 16px; }
+/* Services — shomaj seba concept: a care route through the community.
+   Photo-first cards on a soft sky ground, a dashed seva path in the header,
+   and a help strip so a poor patient knows exactly where to turn. */
+.svc-seva { position: relative; overflow: hidden; background: linear-gradient(180deg, #eef6fd 0%, #f8fbff 46%, #ffffff 100%); }
+.svc-seva::before, .svc-seva::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+.svc-seva::before { width: 560px; height: 560px; right: -220px; top: -260px; background: radial-gradient(circle, rgba(26,111,209,.16), rgba(26,111,209,0) 68%); }
+.svc-seva::after { width: 480px; height: 480px; left: -240px; bottom: -220px; background: radial-gradient(circle, rgba(26,111,209,.12), rgba(26,111,209,0) 68%); }
+.svc-seva-route { position: absolute; left: -4%; right: -4%; top: 300px; height: 120px; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(circle, rgba(26,111,209,.45) 2.2px, transparent 2.6px); background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.svc-seva-lead { max-width: 680px; margin: -2rem auto 2rem; text-align: center; color: #4c5b70; font-size: 1.08rem; line-height: 1.75; }
 
-.svc-card:hover { border-color: transparent; box-shadow: 0 25px 50px -20px rgba(0,0,0,.45); transform: translateY(-6px); }
-.svc-card:hover::before { width: 100%; }
-.svc-card:hover .svc-bg { opacity: 1; transform: scale(1); }
-.svc-card:hover .svc-shade { opacity: 1; }
-.svc-card:hover .svc-grid { opacity: 0; }
-.svc-card:hover .svc-icon { background: var(--primary); border-color: var(--primary); color: #fff; }
-.svc-card:hover .svc-num { -webkit-text-stroke-color: rgba(255,255,255,.45); }
-.svc-card:hover .svc-title { color: #fff; }
-.svc-card:hover .svc-text { color: rgba(255,255,255,.82); }
-.svc-card:hover .svc-more { border-color: rgba(255,255,255,.2); }
-.svc-card:hover .svc-more-btn { width: 150px; }
-.svc-card:hover .svc-more-btn i { transform: rotate(90deg); }
-@media (max-width: 575px) { .svc-card { min-height: 340px; } .svc-body { padding: 2rem 1.5rem; } }
+.svc-seva-path { display: flex; align-items: center; gap: 1.5rem; max-width: 980px; margin: 0 auto 2.75rem; padding: 1.1rem 1.4rem;
+  background: rgba(255,255,255,.88); border: 1px solid rgba(26,111,209,.18); border-radius: 999px; box-shadow: 0 18px 40px -28px rgba(11,37,88,.45); }
+.svc-seva-path-label { flex-shrink: 0; color: var(--primary); font-family: "Teko", sans-serif; font-size: 1.25rem; letter-spacing: 3px; text-transform: uppercase; line-height: 1; }
+.svc-seva-path ol { position: relative; flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.svc-seva-path ol::before { content: ""; position: absolute; left: 12%; right: 12%; top: 24px; border-top: 2px dashed rgba(26,111,209,.35); }
+.svc-seva-path li { position: relative; display: flex; align-items: center; gap: .7rem; min-width: 0; }
+.svc-seva-step-icon { position: relative; z-index: 1; flex-shrink: 0; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--primary); color: #fff; font-size: 1.05rem; box-shadow: 0 0 0 6px #eef6fd; }
+.svc-seva-step-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.svc-seva-step-text small { color: var(--primary); font-family: "Teko", sans-serif; font-size: 1rem; letter-spacing: 2px; }
+.svc-seva-step-text strong { color: var(--dark); font-size: .92rem; }
+
+.svc-seva-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
+.svc-seva-card { grid-column: span 4; position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  background: #fff; border: 1px solid rgba(26,111,209,.14); border-radius: 26px; color: var(--dark); text-decoration: none;
+  box-shadow: 0 20px 44px -32px rgba(11,37,88,.5); transition: transform .45s ease, box-shadow .45s ease, border-color .45s ease; }
+.svc-seva-card:nth-child(1) { grid-column: span 7; }
+.svc-seva-card:nth-child(2) { grid-column: span 5; }
+.svc-seva-card:nth-child(9), .svc-seva-card:nth-child(10) { grid-column: span 6; }
+.svc-seva-card:hover, .svc-seva-card:focus-visible { transform: translateY(-7px); border-color: rgba(26,111,209,.4); box-shadow: 0 34px 60px -30px rgba(11,37,88,.55); color: var(--dark); }
+.svc-seva-media { position: relative; display: block; height: 218px; flex-shrink: 0; overflow: hidden; background: var(--dark); }
+.svc-seva-card:nth-child(1) .svc-seva-media, .svc-seva-card:nth-child(2) .svc-seva-media { height: 272px; }
+.svc-seva-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s ease; }
+.svc-seva-card:hover .svc-seva-img { transform: scale(1.07); }
+.svc-seva-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,37,88,.28) 0%, transparent 42%, rgba(11,37,88,.38) 100%); pointer-events: none; }
+.svc-seva-tag { position: absolute; left: 1rem; top: 1rem; z-index: 2; display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .85rem;
+  border-radius: 999px; background: rgba(255,255,255,.94); color: var(--dark); font-size: .8rem; font-weight: 700; letter-spacing: .4px; }
+.svc-seva-tag i { color: var(--primary); }
+.svc-seva-num { position: absolute; right: 1.1rem; bottom: .35rem; z-index: 2; font-family: "Teko", sans-serif; font-size: 3.2rem; line-height: 1; font-weight: 500;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.85); }
+.svc-seva-body { position: relative; display: flex; flex-direction: column; flex: 1; padding: 2.6rem 1.7rem 1.6rem; }
+.svc-seva-icon { position: absolute; left: 1.7rem; top: -31px; z-index: 3; width: 62px; height: 62px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--primary); color: #fff; font-size: 1.45rem; border: 5px solid #fff; box-shadow: 0 14px 28px -14px rgba(11,37,88,.65); transition: transform .45s ease, background .45s ease; }
+.svc-seva-card:hover .svc-seva-icon { transform: rotate(-8deg) scale(1.06); background: var(--dark); }
+.svc-seva-title { font-size: 1.55rem; line-height: 1.2; margin-bottom: .65rem; color: var(--dark); }
+.svc-seva-card:nth-child(1) .svc-seva-title { font-size: 1.9rem; }
+.svc-seva-text { color: #5b6a7d; line-height: 1.7; margin-bottom: 1.4rem; }
+.svc-seva-more { margin-top: auto; padding-top: 1.1rem; border-top: 1px dashed rgba(26,111,209,.3); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.svc-seva-more em { font-style: normal; font-weight: 700; color: var(--primary); }
+.svc-seva-arrow { flex-shrink: 0; width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: rgba(26,111,209,.1); color: var(--primary); transition: background .4s ease, color .4s ease, transform .4s ease; }
+.svc-seva-card:hover .svc-seva-arrow { background: var(--primary); color: #fff; transform: translateX(4px); }
+
+.svc-seva-help { display: flex; align-items: center; gap: 1.25rem; margin-top: 2.5rem; padding: 1.4rem 1.6rem; border-radius: 26px;
+  background: var(--dark); color: #fff; box-shadow: 0 30px 56px -34px rgba(11,37,88,.8); }
+.svc-seva-help-icon { flex-shrink: 0; width: 58px; height: 58px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); color: #fff; font-size: 1.35rem; }
+.svc-seva-help p { flex: 1; margin: 0; font-size: 1.12rem; font-weight: 600; line-height: 1.5; }
+.svc-seva-help-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.svc-seva-wa { background: #25D366; color: #fff; }
+.svc-seva-wa:hover { background: #1ebe5a; color: #fff; }
+
+@media (max-width: 991px) {
+  .svc-seva-card, .svc-seva-card:nth-child(1), .svc-seva-card:nth-child(2), .svc-seva-card:nth-child(9), .svc-seva-card:nth-child(10) { grid-column: span 6; }
+  .svc-seva-card:nth-child(1) { grid-column: span 12; }
+  .svc-seva-path { border-radius: 26px; align-items: flex-start; flex-direction: column; gap: 1rem; }
+  .svc-seva-path ol { width: 100%; grid-template-columns: repeat(2, 1fr); }
+  .svc-seva-path ol::before { display: none; }
+  .svc-seva-help { flex-wrap: wrap; }
+}
+@media (max-width: 575px) {
+  .svc-seva-route { top: 360px; }
+  .svc-seva-lead { margin-top: -2.25rem; font-size: 1rem; padding: 0 .25rem; }
+  .svc-seva-path { padding: 1.15rem; margin-bottom: 2rem; }
+  .svc-seva-path ol { gap: .9rem .75rem; }
+  .svc-seva-step-icon { width: 42px; height: 42px; box-shadow: 0 0 0 4px #eef6fd; }
+  .svc-seva-step-text strong { font-size: .86rem; }
+  .svc-seva-grid { gap: 1.15rem; }
+  .svc-seva-card, .svc-seva-card:nth-child(1), .svc-seva-card:nth-child(2), .svc-seva-card:nth-child(9), .svc-seva-card:nth-child(10) { grid-column: span 12; border-radius: 22px; }
+  .svc-seva-media, .svc-seva-card:nth-child(1) .svc-seva-media, .svc-seva-card:nth-child(2) .svc-seva-media { height: 205px; }
+  .svc-seva-card:nth-child(1) .svc-seva-media { height: 238px; }
+  .svc-seva-body { padding: 2.45rem 1.3rem 1.35rem; }
+  .svc-seva-icon { left: 1.3rem; width: 56px; height: 56px; top: -28px; font-size: 1.3rem; }
+  .svc-seva-title, .svc-seva-card:nth-child(1) .svc-seva-title { font-size: 1.42rem; }
+  .svc-seva-help { padding: 1.25rem; border-radius: 22px; }
+  .svc-seva-help p { flex-basis: calc(100% - 74px); font-size: 1.02rem; }
+  .svc-seva-help-actions, .svc-seva-help-actions .btn { width: 100%; }
+}
 
 /* Why Choose Us — light engineering band, matches the services card language */
 /* Full-bleed section band: the background spans edge to edge while the inner
@@ -889,7 +947,7 @@ html[lang="bn"] body { font-size: 1.04rem; line-height: 1.85; }
 html[lang="bn"] p, html[lang="bn"] li { line-height: 1.9; word-spacing: .04em; }
 html[lang="bn"] :is(h1, h2, h3, h4, h5, h6) { font-family: "Anek Bangla", "Noto Sans Bengali", sans-serif; font-weight: 700; line-height: 1.3; letter-spacing: -.005em; text-transform: none; }
 html[lang="bn"] :is(.display-1, .display-5, .display-6, .hero-title, .sd-title, .ind-title, .agm-title, .fnd-name) { font-family: "Anek Bangla", "Noto Sans Bengali", sans-serif; font-weight: 800; line-height: 1.22; }
-html[lang="bn"] :is(.hero-kicker, .why-kicker, .why-vert, .svc-more-btn em, .hero-step span, .svc-num, .why-num, .aud-num, .prc-num, .aud-sub) { font-family: "Anek Bangla", "Noto Sans Bengali", sans-serif; letter-spacing: .5px; text-transform: none; }
+html[lang="bn"] :is(.hero-kicker, .why-kicker, .why-vert, .svc-seva-path-label, .hero-step span, .svc-seva-num, .why-num, .aud-num, .prc-num, .aud-sub) { font-family: "Anek Bangla", "Noto Sans Bengali", sans-serif; letter-spacing: .5px; text-transform: none; }
 html[lang="bn"] :is(.hero-kicker, .why-kicker) { font-weight: 600; font-size: 1.15rem; }
 html[lang="bn"] :is(.btn, button) { font-weight: 600; }
 
@@ -1060,9 +1118,6 @@ img.xg-whole { object-fit: contain !important; filter: none !important; transfor
 .why-media .why-img-main + .xg-stage .xg-strip { justify-content: flex-end; }
 .ab-media .ab-img-main + .xg-stage .xg-strip { justify-content: flex-start; }
 .xg-bgwhole { position: absolute; inset: 0; overflow: hidden; background: #0d1b33; }
-/* A decorative photo behind text keeps the reveal of the photo it covers. */
-.svc-bg + .xg-stage { opacity: 0; transition: opacity .6s ease; }
-.svc-card:hover .svc-bg + .xg-stage { opacity: 1; }
 .page-header::after, .abx-commit > .xg-bgwhole::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.55); pointer-events: none; }
 .page-header-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 .page-header > .container, .abx-commit > .container { position: relative; z-index: 1; }
@@ -1119,7 +1174,7 @@ div.hero-bg { overflow: hidden; }
 /* Image fit: keep faces and the main subject in frame on every screen size.
    People photos have heads in the upper third, so cropped photos favour that area. */
 img { max-width: 100%; }
-.hero-bg, .svc-bg, .why-img-main, .why-img-sub, .ab-img-main, .ab-img-sub, .aud-media img, .ind-img, .sd-img, .sd-other img,
+.hero-bg, .svc-seva-img, .why-img-main, .why-img-sub, .ab-img-main, .ab-img-sub, .aud-media img, .ind-img, .sd-img, .sd-other img,
 .pj-media img, .abx-mv-img img, .abx-pillar img, .agm-hero-media img, .agm-tile img, .agm-slide img, .agm-story-img, .ub-media img { object-position: center 30%; }
 .fnd-card img, .agm-person-photo img, .agm-story-head img { object-position: center 15%; }
 @media (max-width: 767.98px) {

@@ -12,33 +12,65 @@ const about1 = realPhotos.presentation.image;
 const about2 = realPhotos.baniachongStage.image;
 
 export function ServicesGrid() {
-  const tr = useT();
   const services = useServices();
+  const sevaPath = [
+    { icon: "fa-phone-alt", label: "Contact Us" },
+    { icon: "fa-eye", label: "Free Eye Check-up" },
+    { icon: "fa-hand-holding-heart", label: "Free Treatment" },
+    { icon: "fa-heart", label: "Follow-Up" },
+  ];
   return (
-    <div className="band py-5">
-      <div className="container">
+    <div className="band py-5 svc-seva">
+      <span className="svc-seva-route" aria-hidden="true" />
+      <div className="container position-relative">
         <SectionTitle k="svcgrid" kicker="Our Services" title="Free Eye Care Programmes For The Poor" />
-        <div className="row g-4">
+        <p className="svc-seva-lead">
+          <T k="svcgrid.lead" d="From village eye camps to free surgery, DUS stands beside poor and needy people at every step of care." />
+        </p>
+        <div className="svc-seva-path" aria-label="How we serve">
+          <span className="svc-seva-path-label"><T k="svcgrid.path" d="How we serve" line /></span>
+          <ol>
+            {sevaPath.map((step, i) => (
+              <li key={step.label}>
+                <span className="svc-seva-step-icon"><i className={`fa ${step.icon}`}></i></span>
+                <span className="svc-seva-step-text">
+                  <small><T d={String(i + 1).padStart(2, "0")} /></small>
+                  <strong><T d={step.label} line /></strong>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="svc-seva-grid">
           {services.map((s, i) => (
-            <div key={s.slug} className="col-lg-4 col-md-6">
-              <Link to="/services/$slug" params={{ slug: s.slug }} className="svc-card">
-                <Img src={s.image} className="svc-bg" alt={s.imageAlt} bg />
-                <span className="svc-shade" aria-hidden="true" />
-                <span className="svc-grid" aria-hidden="true" />
-                <div className="svc-body">
-                  <div className="svc-top">
-                    <span className="svc-icon"><i className={`fa ${s.icon}`}></i></span>
-                    <span className="svc-num"><T d={String(i + 1).padStart(2, "0")} /></span>
-                  </div>
-                  <h3 className="svc-title"><T k={`services.${i}.title`} d={s.title} /></h3>
-                  <p className="svc-text"><T k={`services.${i}.summary`} d={s.summary} /></p>
-                  <span className="svc-more">
-                    <span className="svc-more-btn"><i className="fa fa-plus"></i><em><T k="svcgrid.more" d="Read More" line /></em></span>
-                  </span>
-                </div>
-              </Link>
-            </div>
+            <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }} className="svc-seva-card">
+              <span className="svc-seva-media">
+                <Img src={s.image} className="svc-seva-img" alt={s.imageAlt} bg />
+                <span className="svc-seva-shade" aria-hidden="true" />
+                <span className="svc-seva-tag"><i className="fa fa-hands-helping"></i><T k="svcgrid.tag" d="Community Care" line /></span>
+                <span className="svc-seva-num"><T d={String(i + 1).padStart(2, "0")} /></span>
+              </span>
+              <span className="svc-seva-body">
+                <span className="svc-seva-icon"><i className={`fa ${s.icon}`}></i></span>
+                <h3 className="svc-seva-title"><T k={`services.${i}.title`} d={s.title} /></h3>
+                <p className="svc-seva-text"><T k={`services.${i}.summary`} d={s.summary} /></p>
+                <span className="svc-seva-more">
+                  <em><T k={`services.${i}.cta`} d={s.cta} line /></em>
+                  <span className="svc-seva-arrow"><i className="fa fa-arrow-right"></i></span>
+                </span>
+              </span>
+            </Link>
           ))}
+        </div>
+        <div className="svc-seva-help">
+          <span className="svc-seva-help-icon"><i className="fa fa-hand-holding-heart"></i></span>
+          <p><T d="Need free eye treatment? We are here to help." /></p>
+          <span className="svc-seva-help-actions">
+            <a href={company.phoneHref} className="btn btn-primary py-3 px-4"><i className="fa fa-phone-alt me-2"></i>{company.phone}</a>
+            <a href={company.whatsappHref} target="_blank" rel="noreferrer" className="btn svc-seva-wa py-3 px-4">
+              <i className="fab fa-whatsapp me-2"></i><T d="Chat on WhatsApp" line />
+            </a>
+          </span>
         </div>
       </div>
     </div>
