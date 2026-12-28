@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { useServices } from "@/lib/lists";
 import { useCompany } from "@/lib/use-company";
-const logo = { url: "/media/dus_logo_clear.png" };
+const logo = { url: "/media/dus_logo_original.jpg" };
 
 
 export function Topbar() {
