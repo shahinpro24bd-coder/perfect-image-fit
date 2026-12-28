@@ -5,9 +5,10 @@ import { adminTable as supabase } from "@/components/admin/Business";
 import { adminLogout, changeAdminCredentials, isAdmin } from "@/lib/admin-auth";
 import type { Tables } from "@/integrations/supabase/types";
 import { Customers, Contracts, Jobs, Invoices, Reports } from "@/components/admin/Business";
+import { CampaignsAdmin, DocumentsAdmin, StoriesAdmin, VolunteersAdmin } from "@/components/admin/Portals";
 import { faqs as siteFaqs } from "@/lib/site";
-import { imageFields, settingFields } from "@/lib/content-schema";
-import { FAQ_LIST_KEY, faqList, imageKey, type ContentMap, type FaqItem } from "@/lib/content";
+import { imageFields, settingFields, socialFields } from "@/lib/content-schema";
+import { FAQ_LIST_KEY, faqList, imageKey, linkKey, type ContentMap, type FaqItem } from "@/lib/content";
 import { loadContent, saveContent, textValue, uploadImage, withText } from "@/lib/admin-content";
 import { bn } from "@/lib/bn";
 import type { ServiceItem } from "@/lib/dus-data";
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminPage,
 });
 
-type Tab = "dashboard" | "photos" | "achievements" | "activities" | "visitors" | "people" | "company" | "services" | "faqs" | "quotes" | "account" | "customers" | "amc" | "jobs" | "invoices" | "reports";
+type Tab = "campaigns" | "volunteers" | "stories" | "documents" | "dashboard" | "photos" | "achievements" | "activities" | "visitors" | "people" | "company" | "services" | "faqs" | "quotes" | "account" | "customers" | "amc" | "jobs" | "invoices" | "reports";
 
 export const sitePages = [
   { key: "home", name: "Home", path: "/", icon: "fa-home", desc: "Slideshow, about, services, process, FAQ" },
@@ -42,6 +43,9 @@ export const sitePages = [
   { key: "industries", name: "Who We Serve", path: "/industries", icon: "fa-users", desc: "People we serve" },
   { key: "visitors", name: "Visitors", path: "/visitors", icon: "fa-images", desc: "Photos and writing" },
   { key: "contact", name: "Contact", path: "/contact", icon: "fa-envelope", desc: "Contact details and form" },
+  { key: "campaigns", name: "Campaigns", path: "/campaigns", icon: "fa-bullhorn", desc: "Upcoming, recent and past eye camps" },
+  { key: "volunteer", name: "Volunteer", path: "/volunteer", icon: "fa-hands-helping", desc: "Volunteer registration" },
+  { key: "stories", name: "Patient Stories", path: "/stories", icon: "fa-heart", desc: "Operated patient stories and videos" },
 ];
 
 type FaqDraft = { q: string; a: string; qBn: string; aBn: string };
@@ -159,6 +163,10 @@ function AdminPage() {
     ["jobs", "Jobs", "fa-wrench"],
     ["invoices", "Invoices", "fa-file-invoice-dollar"],
     ["reports", "Reports", "fa-chart-bar"],
+    ["campaigns", "Campaigns", "fa-bullhorn"],
+    ["volunteers", "Volunteers", "fa-hands-helping"],
+    ["stories", "Patient Stories", "fa-heart"],
+    ["documents", "Documents", "fa-folder-open"],
     ["company", "Contact Info", "fa-building"],
     ["photos", "Website Photos", "fa-image"],
     ["services", "Services", "fa-hand-holding-medical"],
@@ -218,12 +226,27 @@ function AdminPage() {
         {tab === "jobs" && <Jobs />}
         {tab === "invoices" && <Invoices />}
         {tab === "reports" && <Reports />}
+        {tab === "campaigns" && <CampaignsAdmin />}
+        {tab === "volunteers" && <VolunteersAdmin />}
+        {tab === "stories" && <StoriesAdmin />}
+        {tab === "documents" && <DocumentsAdmin />}
 
         {tab === "company" && (
           <div className="bg-white p-4 shadow-sm">
             <h4 className="mb-4">Contact information (shown across the website)</h4>
             {settingFields.map((f) => <div key={f.label}>{pair(f.value, f.label, f.multiline ? 2 : 1)}</div>)}
-            <p className="text-muted small m-0">Phone and WhatsApp links are made from the English phone number.</p>
+            <p className="text-muted small">Phone and WhatsApp links are made from the English phone number.</p>
+            <h5 className="mt-4 mb-3">Social media links (shown in footer, top bar and Contact page — leave empty to hide)</h5>
+            <div className="row g-3">
+              {socialFields.map((f) => (
+                <div className="col-md-6" key={f.key}>
+                  <label className="form-label small mb-1" htmlFor={`social-${f.key}`}>{f.label}</label>
+                  <input className="form-control" id={`social-${f.key}`} placeholder="https://…"
+                    value={draft[linkKey(f.key)]?.en ?? saved[linkKey(f.key)]?.en ?? ""}
+                    onChange={(e) => setDraft((x) => ({ ...x, [linkKey(f.key)]: { en: e.target.value, bn: e.target.value, kind: "link" } }))} />
+                </div>
+              ))}
+            </div>
           </div>
         )}
 

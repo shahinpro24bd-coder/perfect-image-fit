@@ -1134,3 +1134,47 @@ img { max-width: 100%; }
   .agm-story-img { aspect-ratio: 16 / 10; }
 }
 @media (max-width: 767.98px) { .hero-bg { object-position: center 35%; } .hero-overlay { background: linear-gradient(0deg, rgba(20,20,20,.85) 0%, rgba(20,20,20,.45) 50%, rgba(20,20,20,.3) 100%) !important; } }
+
+/* Portals: campaigns, volunteers, patient stories, documents */
+.portal-tabs { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-bottom: 2.2rem; }
+.portal-tab { display: inline-flex; align-items: center; gap: .55rem; border: 2px solid rgba(26,111,209,.35); background: #fff; color: var(--dark); font-weight: 700; padding: .7rem 1.2rem; border-radius: 999px; transition: .25s; }
+.portal-tab i { color: var(--primary); }
+.portal-tab:hover { border-color: var(--primary); }
+.portal-tab.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.portal-tab.is-active i { color: #fff; }
+.portal-tab-count { background: rgba(26,111,209,.14); color: var(--primary); border-radius: 999px; padding: 0 .55rem; font-size: .85rem; }
+.portal-tab.is-active .portal-tab-count { background: rgba(255,255,255,.25); color: #fff; }
+.portal-card { background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.07); height: 100%; display: flex; flex-direction: column; overflow: hidden; border-top: 4px solid var(--primary); }
+.portal-card > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; }
+.portal-card-noimg { aspect-ratio: 4 / 3; display: grid; place-items: center; background: linear-gradient(135deg, #e8f3fd, #eaf7ec); color: var(--primary); font-size: 3.2rem; }
+.portal-card-body { padding: 1.4rem; }
+.portal-card-body h3 { font-size: 1.45rem; margin-bottom: .6rem; }
+.portal-badge { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .2rem .7rem; border-radius: 999px; margin-bottom: .7rem; background: rgba(26,111,209,.12); color: var(--primary); }
+.portal-badge.is-recent { background: rgba(40,167,69,.15); color: #1e7e34; }
+.portal-badge.is-past { background: #eef1f4; color: #5b6b7a; }
+.portal-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; color: #5b6b7a; font-size: .95rem; margin-bottom: .7rem; }
+.portal-meta i { color: var(--primary); margin-right: .4rem; }
+.portal-empty { text-align: center; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.06); padding: 3rem 1.5rem; max-width: 640px; margin: 0 auto; }
+.portal-empty i { font-size: 2.6rem; color: var(--primary); margin-bottom: 1rem; }
+.portal-list { list-style: none; padding: 0; margin: 0 0 1.2rem; }
+.portal-list li { display: flex; gap: .7rem; align-items: flex-start; margin-bottom: .7rem; font-size: 1.05rem; }
+.portal-list i { color: #28a745; margin-top: .3rem; }
+.portal-video { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.portal-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.portal-docs { background: #f4f8fc; }
+.portal-doc-group { background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.06); padding: 1.6rem; height: 100%; border-top: 4px solid var(--primary); }
+.portal-doc-group h3 { font-size: 1.35rem; display: flex; align-items: center; gap: .8rem; margin-bottom: 1.1rem; }
+.portal-doc-icon { width: 46px; height: 46px; flex: 0 0 auto; display: grid; place-items: center; background: rgba(26,111,209,.12); color: var(--primary); border-radius: 50%; font-size: 1.15rem; }
+.portal-doc-list { list-style: none; padding: 0; margin: 0; }
+.portal-doc-list li { display: flex; gap: .8rem; align-items: flex-start; padding: .8rem 0; border-top: 1px solid #edf1f5; }
+.portal-doc-list li > i { color: #c0392b; font-size: 1.3rem; margin-top: .15rem; }
+.portal-doc-list span { flex: 1; min-width: 0; }
+.portal-doc-list a { font-weight: 700; color: var(--dark); text-decoration: none; }
+.portal-doc-list a:hover { color: var(--primary); }
+.portal-doc-list small { display: block; color: #5b6b7a; }
+.portal-doc-open { color: var(--primary) !important; padding: .2rem; }
+@media (max-width: 767.98px) {
+  .portal-tab { flex: 1 1 100%; justify-content: center; padding: .85rem 1rem; }
+  .portal-card-body { padding: 1.15rem; }
+  .portal-doc-group { padding: 1.25rem; }
+}

@@ -4,8 +4,24 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { useServices } from "@/lib/lists";
 import { useCompany } from "@/lib/use-company";
+import { useSocialLinks } from "@/lib/portals";
 const logo = { url: "/media/dus_logo_original.jpg" };
 
+
+export function SocialLinks() {
+  const tr = useT();
+  const links = useSocialLinks();
+  if (!links.length) return null;
+  return (
+    <>
+      {links.map((s) => (
+        <a key={s.key} className="btn btn-square btn-outline-body" href={s.href} target="_blank" rel="noreferrer" aria-label={tr(s.label)}>
+          <i className={s.icon}></i>
+        </a>
+      ))}
+    </>
+  );
+}
 
 export function Topbar() {
   const tr = useT();
@@ -36,6 +52,7 @@ export function Topbar() {
             <a className="btn btn-sm-square btn-outline-body me-1" href={company.whatsappHref} target="_blank" rel="noreferrer" aria-label={tr("WhatsApp")}>
               <i className="fab fa-whatsapp"></i>
             </a>
+            <SocialLinks />
           </div>
         </div>
       </div>
@@ -51,6 +68,9 @@ const navLinks = [
 ] as const;
 
 export const moreLinks = [
+  { to: "/campaigns", label: "Campaigns", desc: "Upcoming, recent & past eye camps", icon: "fa-bullhorn" },
+  { to: "/volunteer", label: "Volunteer", desc: "Register as a volunteer", icon: "fa-hands-helping" },
+  { to: "/stories", label: "Patient Stories", desc: "Operated patients tell their stories", icon: "fa-heart" },
   { to: "/amc", label: "Free Cataract Surgery", desc: "Partner hospitals & how to apply", icon: "fa-eye" },
   { to: "/industries", label: "Who We Serve", desc: "Poor families, children & elderly", icon: "fa-users" },
   { to: "/journey", label: "Our Journey", desc: "OPD records, hospitals & AGM", icon: "fa-route" },
@@ -245,8 +265,9 @@ export function Footer() {
             <Img src={logo.url} alt={tr("DUS – Unite For Sight logo")} className="mb-3" style={{ height: 90, width: "auto", background: "#fff", padding: 8, borderRadius: 8 }} />
             <h3 className="text-light mb-4 ft-h"><T d={"Dristy Unnayan Sangstha"} /></h3>
             <p><T d={"A registered non-profit (Reg. No. Dha-08926, 28-07-2011) giving free eye treatment to poor and needy people in Bangladesh."} /></p>
-            <div className="d-flex pt-2">
-              <a className="btn btn-square btn-outline-body me-1" href={company.whatsappHref} target="_blank" rel="noreferrer" aria-label={tr("WhatsApp")}><i className="fab fa-whatsapp"></i></a>
+            <div className="d-flex flex-wrap gap-2 pt-2">
+              <a className="btn btn-square btn-outline-body" href={company.whatsappHref} target="_blank" rel="noreferrer" aria-label={tr("WhatsApp")}><i className="fab fa-whatsapp"></i></a>
+              <SocialLinks />
             </div>
           </div>
           <div className="col-lg-3 col-md-6">
@@ -263,6 +284,9 @@ export function Footer() {
             <Link className="btn btn-link" to="/projects"><T d={"Activities"} /></Link>
             <Link className="btn btn-link" to="/amc"><T d={"Free Cataract Surgery"} /></Link>
             <Link className="btn btn-link" to="/journey"><T d={"Our Journey"} /></Link>
+            <Link className="btn btn-link" to="/campaigns"><T d={"Campaigns"} /></Link>
+            <Link className="btn btn-link" to="/volunteer"><T d={"Volunteer"} /></Link>
+            <Link className="btn btn-link" to="/stories"><T d={"Patient Stories"} /></Link>
             <Link className="btn btn-link" to="/visitors"><T d={"Visitors"} /></Link>
             <Link className="btn btn-link" to="/contact"><T d={"Contact Us"} /></Link>
           </div>

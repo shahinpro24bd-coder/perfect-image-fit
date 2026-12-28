@@ -14,6 +14,169 @@ export type Database = {
   }
   public: {
     Tables: {
+      campaigns: {
+        Row: {
+          campaign_date: string | null
+          created_at: string
+          description: string | null
+          end_date: string | null
+          id: string
+          image_url: string | null
+          location: string | null
+          sort_order: number
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          campaign_date?: string | null
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          image_url?: string | null
+          location?: string | null
+          sort_order?: number
+          status?: string
+          title: string
+        }
+        Update: {
+          campaign_date?: string | null
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          image_url?: string | null
+          location?: string | null
+          sort_order?: number
+          status?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      documents: {
+        Row: {
+          category: string
+          created_at: string
+          description: string | null
+          doc_date: string | null
+          file_url: string | null
+          id: string
+          sort_order: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          created_at?: string
+          description?: string | null
+          doc_date?: string | null
+          file_url?: string | null
+          id?: string
+          sort_order?: number
+          title: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string | null
+          doc_date?: string | null
+          file_url?: string | null
+          id?: string
+          sort_order?: number
+          title?: string
+        }
+        Relationships: []
+      }
+      patient_stories: {
+        Row: {
+          created_at: string
+          hospital: string | null
+          id: string
+          image_url: string | null
+          patient_name: string
+          published: boolean
+          sort_order: number
+          story: string | null
+          story_date: string | null
+          surgery_type: string | null
+          title: string | null
+          video_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          hospital?: string | null
+          id?: string
+          image_url?: string | null
+          patient_name: string
+          published?: boolean
+          sort_order?: number
+          story?: string | null
+          story_date?: string | null
+          surgery_type?: string | null
+          title?: string | null
+          video_url?: string | null
+        }
+        Update: {
+          created_at?: string
+          hospital?: string | null
+          id?: string
+          image_url?: string | null
+          patient_name?: string
+          published?: boolean
+          sort_order?: number
+          story?: string | null
+          story_date?: string | null
+          surgery_type?: string | null
+          title?: string | null
+          video_url?: string | null
+        }
+        Relationships: []
+      }
+      volunteers: {
+        Row: {
+          address: string | null
+          availability: string | null
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          message: string | null
+          occupation: string | null
+          phone: string
+          skills: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          availability?: string | null
+          created_at?: string
+          email?: string | null
+          full_name: string
+          id?: string
+          message?: string | null
+          occupation?: string | null
+          phone: string
+          skills?: string | null
+          status?: string
+        }
+        Update: {
+          address?: string | null
+          availability?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          message?: string | null
+          occupation?: string | null
+          phone?: string
+          skills?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       admin_account: {
         Row: {
           id: boolean

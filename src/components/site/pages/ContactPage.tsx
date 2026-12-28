@@ -2,7 +2,7 @@ import { Slots } from "@/components/site/Blocks";
 import { T } from "@/lib/editable";
 import { useT } from "@/lib/i18n";
 import { company } from "@/lib/site";
-import { PageHeader } from "@/components/site/Layout";
+import { PageHeader, SocialLinks } from "@/components/site/Layout";
 import { ContactLine, Faq, QuoteForm } from "@/components/site/Sections";
 import { contactCards } from "@/lib/dus-data";
 import { realPhotos } from "@/lib/verified-reports";
@@ -27,6 +27,12 @@ export function ContactPage() {
                 <ContactLine icon="fa-whatsapp" brand label="WhatsApp" value="Chat With Us" href={company.whatsappHref} />
                 <ContactLine icon="fa-envelope-open" label="Mail Us Now" value={company.email} href={`mailto:${company.email}`} />
                 <ContactLine icon="fa-clock" label="Free Friday OPD" value={company.hours} />
+              </div>
+              <h3 className="mt-5 mb-3"><T d={"Follow Us on Social Media"} /></h3>
+              <p><T d={"See our eye camps, patient stories and latest news on social media."} /></p>
+              <div className="d-flex flex-wrap gap-2">
+                <a className="btn btn-square btn-outline-body" href={company.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp"><i className="fab fa-whatsapp"></i></a>
+                <SocialLinks />
               </div>
             </div>
             <div className="col-lg-6">

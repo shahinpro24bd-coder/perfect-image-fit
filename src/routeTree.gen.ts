@@ -14,12 +14,15 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AmcRouteImport } from './routes/amc'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CampaignsRouteImport } from './routes/campaigns'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as JourneyRouteImport } from './routes/journey'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as StoriesRouteImport } from './routes/stories'
 import { Route as VisitorsRouteImport } from './routes/visitors'
+import { Route as VolunteerRouteImport } from './routes/volunteer'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ServicesSlugRouteImport } from './routes/services_.$slug'
 import { Route as AuthenticatedAdminPagesPageRouteImport } from './routes/_authenticated/admin_.pages.$page'
@@ -49,6 +52,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CampaignsRoute = CampaignsRouteImport.update({
+  id: '/campaigns',
+  path: '/campaigns',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -74,9 +82,19 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StoriesRoute = StoriesRouteImport.update({
+  id: '/stories',
+  path: '/stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VisitorsRoute = VisitorsRouteImport.update({
   id: '/visitors',
   path: '/visitors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VolunteerRoute = VolunteerRouteImport.update({
+  id: '/volunteer',
+  path: '/volunteer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -106,12 +124,15 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/amc': typeof AmcRoute
   '/auth': typeof AuthRoute
+  '/campaigns': typeof CampaignsRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/journey': typeof JourneyRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
+  '/stories': typeof StoriesRoute
   '/visitors': typeof VisitorsRoute
+  '/volunteer': typeof VolunteerRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/admin/pages/$page': typeof AuthenticatedAdminPagesPageRoute
@@ -122,12 +143,15 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/amc': typeof AmcRoute
   '/auth': typeof AuthRoute
+  '/campaigns': typeof CampaignsRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/journey': typeof JourneyRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
+  '/stories': typeof StoriesRoute
   '/visitors': typeof VisitorsRoute
+  '/volunteer': typeof VolunteerRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/admin/pages/$page': typeof AuthenticatedAdminPagesPageRoute
@@ -140,12 +164,15 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/amc': typeof AmcRoute
   '/auth': typeof AuthRoute
+  '/campaigns': typeof CampaignsRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/journey': typeof JourneyRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
+  '/stories': typeof StoriesRoute
   '/visitors': typeof VisitorsRoute
+  '/volunteer': typeof VolunteerRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/services_/$slug': typeof ServicesSlugRoute
   '/_authenticated/admin_/pages/$page': typeof AuthenticatedAdminPagesPageRoute
@@ -158,12 +185,15 @@ export interface FileRouteTypes {
     | '/about'
     | '/amc'
     | '/auth'
+    | '/campaigns'
     | '/contact'
     | '/industries'
     | '/journey'
     | '/projects'
     | '/services'
+    | '/stories'
     | '/visitors'
+    | '/volunteer'
     | '/admin'
     | '/services/$slug'
     | '/admin/pages/$page'
@@ -174,12 +204,15 @@ export interface FileRouteTypes {
     | '/about'
     | '/amc'
     | '/auth'
+    | '/campaigns'
     | '/contact'
     | '/industries'
     | '/journey'
     | '/projects'
     | '/services'
+    | '/stories'
     | '/visitors'
+    | '/volunteer'
     | '/admin'
     | '/services/$slug'
     | '/admin/pages/$page'
@@ -191,12 +224,15 @@ export interface FileRouteTypes {
     | '/about'
     | '/amc'
     | '/auth'
+    | '/campaigns'
     | '/contact'
     | '/industries'
     | '/journey'
     | '/projects'
     | '/services'
+    | '/stories'
     | '/visitors'
+    | '/volunteer'
     | '/_authenticated/admin'
     | '/services_/$slug'
     | '/_authenticated/admin_/pages/$page'
@@ -209,12 +245,15 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AmcRoute: typeof AmcRoute
   AuthRoute: typeof AuthRoute
+  CampaignsRoute: typeof CampaignsRoute
   ContactRoute: typeof ContactRoute
   IndustriesRoute: typeof IndustriesRoute
   JourneyRoute: typeof JourneyRoute
   ProjectsRoute: typeof ProjectsRoute
   ServicesRoute: typeof ServicesRoute
+  StoriesRoute: typeof StoriesRoute
   VisitorsRoute: typeof VisitorsRoute
+  VolunteerRoute: typeof VolunteerRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
 }
@@ -256,6 +295,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/campaigns': {
+      id: '/campaigns'
+      path: '/campaigns'
+      fullPath: '/campaigns'
+      preLoaderRoute: typeof CampaignsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -291,11 +337,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stories': {
+      id: '/stories'
+      path: '/stories'
+      fullPath: '/stories'
+      preLoaderRoute: typeof StoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/visitors': {
       id: '/visitors'
       path: '/visitors'
       fullPath: '/visitors'
       preLoaderRoute: typeof VisitorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/volunteer': {
+      id: '/volunteer'
+      path: '/volunteer'
+      fullPath: '/volunteer'
+      preLoaderRoute: typeof VolunteerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -348,12 +408,15 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AmcRoute: AmcRoute,
   AuthRoute: AuthRoute,
+  CampaignsRoute: CampaignsRoute,
   ContactRoute: ContactRoute,
   IndustriesRoute: IndustriesRoute,
   JourneyRoute: JourneyRoute,
   ProjectsRoute: ProjectsRoute,
   ServicesRoute: ServicesRoute,
+  StoriesRoute: StoriesRoute,
   VisitorsRoute: VisitorsRoute,
+  VolunteerRoute: VolunteerRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
 }

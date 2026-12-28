@@ -4,13 +4,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { services } from "@/lib/site";
 import { company } from "@/lib/site";
 import { bdt, invoiceTotal, isOverdue, monthlyIncome } from "@/lib/business";
+import { uploadImage } from "@/lib/admin-content";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
-type Field = { key: string; label: string; type?: "text" | "date" | "number" | "textarea" | "select"; options?: string[]; required?: boolean; wide?: boolean };
+export type Field = { key: string; label: string; type?: "text" | "date" | "number" | "textarea" | "select" | "upload" | "checkbox"; options?: string[]; required?: boolean; wide?: boolean; hint?: string };
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 /** Minimal query helper; the database only allows these for the signed-in administrator. */
-type DbArgs = { table: "site_content" | "quote_requests" | "customers" | "amc_contracts" | "jobs" | "invoices"; op: "select" | "insert" | "update" | "delete" | "upsert"; values?: unknown; id?: string; order?: string };
+type DbArgs = { table: string; op: "select" | "insert" | "update" | "delete" | "upsert"; values?: unknown; id?: string; order?: string };
 const run = async (args: DbArgs) => {
   const t = (supabase as any).from(args.table);
   let res;
@@ -44,7 +45,7 @@ export function useTable(table: string, order = "created_at") {
   return { rows, load };
 }
 
-function CrudTable({ title, table, fields, columns, badge, extra, defaults = {}, rows, load }: {
+export function CrudTable({ title, table, fields, columns, badge, extra, defaults = {}, rows, load }: {
   title: string; table: string; fields: Field[]; columns: { label: string; render: (r: Row) => React.ReactNode }[];
   badge?: (r: Row) => string | undefined; extra?: (r: Row) => React.ReactNode; defaults?: Row; rows: Row[]; load: () => void;
 }) {
@@ -80,7 +81,25 @@ function CrudTable({ title, table, fields, columns, badge, extra, defaults = {},
             {fields.map((f) => (
               <div className={f.wide || f.type === "textarea" ? "col-12" : "col-md-4"} key={f.key}>
                 <label className="form-label small mb-1">{f.label}{f.required ? " *" : ""}</label>
-                {f.type === "textarea" ? (
+                {f.type === "checkbox" ? (
+                  <div className="form-check pt-2">
+                    <input className="form-check-input" type="checkbox" id={`cb-${f.key}`} checked={!!edit[f.key]}
+                      onChange={(e) => setEdit({ ...edit, [f.key]: e.target.checked })} />
+                    <label className="form-check-label" htmlFor={`cb-${f.key}`}>{f.hint ?? f.label}</label>
+                  </div>
+                ) : f.type === "upload" ? (
+                  <div>
+                    <input className="form-control mb-2" value={edit[f.key] ?? ""} placeholder={f.hint ?? "Paste a link, or upload below"}
+                      onChange={(e) => setEdit({ ...edit, [f.key]: e.target.value })} />
+                    <input className="form-control" type="file" accept="image/*" aria-label={`Upload ${f.label}`}
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0]; if (!file) return;
+                        try { const url = await uploadImage(file, `${table}-${f.key}`); setEdit((x: Row) => ({ ...x, [f.key]: url })); toast.success("Image uploaded"); }
+                        catch (err) { toast.error("Upload failed: " + (err instanceof Error ? err.message : "")); }
+                      }} />
+                    {edit[f.key] && <img src={edit[f.key]} alt="" className="mt-2" style={{ height: 70, objectFit: "cover" }} />}
+                  </div>
+                ) : f.type === "textarea" ? (
                   <textarea className="form-control" rows={2} value={edit[f.key] ?? ""} onChange={(e) => setEdit({ ...edit, [f.key]: e.target.value })} />
                 ) : f.type === "select" ? (
                   <select className="form-select" value={edit[f.key] ?? ""} onChange={(e) => setEdit({ ...edit, [f.key]: e.target.value })}>

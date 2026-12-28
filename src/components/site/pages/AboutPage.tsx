@@ -9,6 +9,7 @@ import { VerifiedReports, RealPhotoGallery } from "@/components/site/VerifiedRep
 import { useServices } from "@/lib/lists";
 import { CouncilList } from "@/components/site/DusSections";
 import { realPhotos } from "@/lib/verified-reports";
+import { DocumentsSection } from "@/components/site/Portals";
 // Photos here avoid the ones shown in the news cards further down this page.
 const hero1 = realPhotos.speech.image;
 const about1 = realPhotos.presentation.image;
@@ -218,6 +219,8 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+
+      <DocumentsSection />
 
       <section className="abx-commit">
         <BgWhole src={commitRot.src} />

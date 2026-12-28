@@ -45,3 +45,13 @@ export const imageFields: ImageField[] = Array.from(new Map([
 
 export const textDefaults = Object.keys(bn).sort((a, b) => a.localeCompare(b));
 export const defaultBangla = (english: string) => bn[english] ?? "";
+
+export const socialFields = [
+  { key: "social-facebook", label: "Facebook page link" },
+  { key: "social-youtube", label: "YouTube channel link" },
+  { key: "social-instagram", label: "Instagram link" },
+  { key: "social-linkedin", label: "LinkedIn link" },
+  { key: "social-x", label: "X (Twitter) link" },
+  { key: "social-tiktok", label: "TikTok link" },
+  { key: "social-whatsapp", label: "WhatsApp channel/group link (optional)" },
+];

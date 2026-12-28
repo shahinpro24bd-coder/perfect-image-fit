@@ -17,6 +17,7 @@ import { IndustriesPage } from "@/components/site/pages/IndustriesPage";
 import { ContactPage } from "@/components/site/pages/ContactPage";
 import { ServiceDetailPage } from "@/components/site/pages/ServiceDetailPage";
 import { VisitorsPage } from "@/components/site/pages/VisitorsPage";
+import { CampaignsPage, StoriesPage, VolunteerPage } from "@/components/site/Portals";
 import { galleryKey, galleryList } from "@/lib/lists";
 
 // Every editable page: key in the URL, its name, live path and the page body.
@@ -30,6 +31,9 @@ const editorPages: Record<string, { name: string; path: string; render: () => JS
   industries: { name: "Who We Serve", path: "/industries", render: () => <IndustriesPage /> },
   visitors: { name: "Visitors", path: "/visitors", render: () => <VisitorsPage /> },
   contact: { name: "Contact", path: "/contact", render: () => <ContactPage /> },
+  campaigns: { name: "Campaigns", path: "/campaigns", render: () => <CampaignsPage /> },
+  volunteer: { name: "Volunteer", path: "/volunteer", render: () => <VolunteerPage /> },
+  stories: { name: "Patient Stories", path: "/stories", render: () => <StoriesPage /> },
 };
 /** Service pages come from the live services list, so any `service-<address>` key opens that service. */
 const pageDef = (key: string) => {
