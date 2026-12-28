@@ -13,12 +13,6 @@ const about2 = realPhotos.baniachongStage.image;
 
 export function ServicesGrid() {
   const services = useServices();
-  const sevaPath = [
-    { icon: "fa-phone-alt", label: "Contact Us" },
-    { icon: "fa-eye", label: "Free Eye Check-up" },
-    { icon: "fa-hand-holding-heart", label: "Free Treatment" },
-    { icon: "fa-heart", label: "Follow-Up" },
-  ];
   return (
     <div className="band py-5 svc-seva">
       <span className="svc-seva-route" aria-hidden="true" />
@@ -27,16 +21,16 @@ export function ServicesGrid() {
         <p className="svc-seva-lead">
           <T k="svcgrid.lead" d="From village eye camps to free surgery, DUS stands beside poor and needy people at every step of care." />
         </p>
-        <div className="svc-seva-path" aria-label="How we serve">
-          <span className="svc-seva-path-label"><T k="svcgrid.path" d="How we serve" line /></span>
+        <div className="svc-seva-path" aria-label="All our services">
+          <span className="svc-seva-path-label"><i className="fa fa-hand-holding-heart"></i><T k="svcgrid.path" d="All Our Services" line /></span>
           <ol>
-            {sevaPath.map((step, i) => (
-              <li key={step.label}>
-                <span className="svc-seva-step-icon"><i className={`fa ${step.icon}`}></i></span>
-                <span className="svc-seva-step-text">
-                  <small><T d={String(i + 1).padStart(2, "0")} /></small>
-                  <strong><T d={step.label} line /></strong>
-                </span>
+            {services.map((s, i) => (
+              <li key={s.slug}>
+                <Link to="/services/$slug" params={{ slug: s.slug }} className="svc-seva-chip">
+                  <span className="svc-seva-chip-icon"><i className={`fa ${s.icon}`}></i></span>
+                  <span className="svc-seva-chip-text"><T k={`services.${i}.title`} d={s.title} /></span>
+                  <i className="fa fa-arrow-right svc-seva-chip-arrow"></i>
+                </Link>
               </li>
             ))}
           </ol>

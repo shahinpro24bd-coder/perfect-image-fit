@@ -3,7 +3,7 @@ export const bnDus: Record<string, string> = {
   "3": "৩টি",
   "10": "১০",
   "From village eye camps to free surgery, DUS stands beside poor and needy people at every step of care.": "গ্রামের চক্ষু ক্যাম্প থেকে বিনামূল্যে অপারেশন পর্যন্ত, চিকিৎসার প্রতিটি ধাপে ডাস দরিদ্র ও অসহায় মানুষের পাশে আছে।",
-  "How we serve": "আমরা যেভাবে সেবা দিই",
+  "All Our Services": "আমাদের সব সেবা",
   "Community Care": "সমাজসেবা",
   "Free eye examination by eye specialists": "চক্ষু বিশেষজ্ঞদের দ্বারা বিনামূল্যে চোখ পরীক্ষা",
   "Vision testing and refraction": "দৃষ্টি পরীক্ষা ও রিফ্র্যাকশন",
