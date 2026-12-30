@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { bdDistricts } from "@/lib/bd-districts";
 import { defaultDistricts } from "@/lib/dus-data";
-import { districtNumber, matchDistricts } from "@/components/site/DistrictMap";
+import { districtNumber, districtOpsSummary, matchDistricts } from "@/components/site/DistrictMap";
 
 describe("Bangladesh district map", () => {
   it("has all 64 districts with unique ids, Bangla names and shapes", () => {
@@ -26,5 +26,19 @@ describe("Bangladesh district map", () => {
     const rows = defaultDistricts.map((d) =>
       d.name === "Chattogram" ? { ...d, name: "Chittagong", operations: "500" } : d);
     expect(matchDistricts(rows).get("chattogram")?.operations).toBe("500");
+  });
+});
+
+describe("operation-count summary", () => {
+  it("totals, counts covered districts and ranks the top districts", () => {
+    const rows = defaultDistricts.map((d) =>
+      d.name === "Dhaka" ? { ...d, operations: "1,250" }
+      : d.name === "Habiganj" ? { ...d, operations: "৩০০" }
+      : d.name === "Kishoreganj" ? { ...d, operations: "450" } : d);
+    const s = districtOpsSummary(rows);
+    expect(s.total).toBe(2000);
+    expect(s.covered).toBe(3);
+    expect(s.top.map((r) => r.district.en)).toEqual(["Dhaka", "Kishoreganj", "Habiganj"]);
+    expect(districtOpsSummary(defaultDistricts)).toEqual({ total: 0, covered: 0, top: [] });
   });
 });

@@ -35,6 +35,20 @@ export function matchDistricts(rows: DistrictItem[]): Map<string, DistrictItem> 
   return out;
 }
 
+/** Operation-count summary for the panel: total, districts with operations, top districts. */
+export function districtOpsSummary(rows: DistrictItem[]) {
+  const stats = matchDistricts(rows);
+  const ranked = bdDistricts
+    .map((d) => ({ district: d, operations: districtNumber(stats.get(d.id)?.operations ?? "") ?? 0 }))
+    .filter((r) => r.operations > 0)
+    .sort((a, b) => b.operations - a.operations);
+  return {
+    total: ranked.reduce((sum, r) => sum + r.operations, 0),
+    covered: ranked.length,
+    top: ranked.slice(0, 5),
+  };
+}
+
 // Printed-atlas colours: one hue family per division, shade varies per district
 // so neighbours stay distinct. Operations deepen the district colour + add a dot.
 const DIVISION_HUES: Record<string, [number, number]> = {
@@ -167,7 +181,16 @@ export function DistrictMap() {
   const maxOps = Math.max(0, ...bdDistricts.map((d) => ops(d) ?? 0));
   const totalOps = bdDistricts.reduce((sum, d) => sum + (ops(d) ?? 0), 0);
   const totalCamps = bdDistricts.reduce((sum, d) => sum + (districtNumber(stats.get(d.id)?.camps ?? "") ?? 0), 0);
-  const covered = bdDistricts.filter((d) => (ops(d) ?? 0) > 0 || (districtNumber(stats.get(d.id)?.camps ?? "") ?? 0) > 0).length;
+  const summary = useMemo(() => districtOpsSummary(rows), [rows]);
+  const covered = summary.covered;
+  const zoomToDistrict = (d: BdDistrict) => {
+    setSelectedId(d.id); setHoverId(null);
+    const r = stageRef.current?.getBoundingClientRect();
+    if (!r) return;
+    const k = 2.2;
+    setSmooth(true);
+    setView(clampView({ k, x: r.width / 2 - k * (d.cx / BD_MAP_W) * r.width, y: r.height / 2 - k * (d.cy / BD_MAP_H) * r.height }));
+  };
 
   const active = bdDistricts.find((d) => d.id === (hoverId ?? selectedId)) ?? bdDistricts[0]!;
   const activeStats = stats.get(active.id);
@@ -199,9 +222,9 @@ export function DistrictMap() {
   return (
     <section className="band py-5 bdmap" id="district-map">
       <div className="container position-relative">
-        <SectionTitle k="bdmap" kicker="Where We Work" title="Our Work Across 64 Districts" />
+        <SectionTitle k="bdmap" kicker="Operations by District" title="Free Operations in Every District" />
         <p className="bdmap-lead">
-          <T k="bdmap.lead" d="Touch or move your cursor over any district of Bangladesh to see how many free operations, eye camps and patients DUS has served there." />
+          <T k="bdmap.lead" d="This map shows how many free operations DUS has done in each of the 64 districts. The number on every district is its operation count — hover or tap a district to see its details." />
         </p>
         <div className="row g-4 align-items-stretch">
           <div className="col-lg-7">
@@ -245,10 +268,23 @@ export function DistrictMap() {
                       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedId(d.id); } }}
                     />
                   ))}
-                  {bdDistricts.filter((d) => (ops(d) ?? 0) > 0).map((d) => (
-                    <circle key={`ops-${d.id}`} cx={d.cx + (NUDGE[d.id]?.[0] ?? 0)} cy={d.cy + (NUDGE[d.id]?.[1] ?? 0) + labelSize(d) * 0.95}
-                      r={4.6} className="bdmap-ops-dot" />
-                  ))}
+                  {bdDistricts.map((d) => {
+                    const v = ops(d);
+                    const text = v === null ? "—" : tr(v.toLocaleString("en-US"));
+                    const font = v === null ? 9 : 9.5 + (maxOps > 0 ? Math.sqrt(v / maxOps) * 3.5 : 0);
+                    const w = Math.max(17, text.length * font * 0.62 + 9);
+                    const x = d.cx + (NUDGE[d.id]?.[0] ?? 0);
+                    const y = d.cy + (NUDGE[d.id]?.[1] ?? 0) + labelSize(d) * 0.85 + font * 0.55;
+                    const counter = Math.max(0.55, 1 / Math.sqrt(view.k));
+                    return (
+                      <g key={`badge-${d.id}`} transform={`translate(${x} ${y}) scale(${counter})`} className="bdmap-badge">
+                        <rect x={-w / 2} y={-(font + 6) / 2} width={w} height={font + 6} rx={(font + 6) / 2}
+                          className={v === null ? "bdmap-badge-empty" : "bdmap-badge-count"} />
+                        <text textAnchor="middle" dominantBaseline="central" fontSize={font}
+                          className={v === null ? "bdmap-badge-text-empty" : "bdmap-badge-text"}>{text}</text>
+                      </g>
+                    );
+                  })}
                   {bdDistricts.map((d) => (
                     <text key={`label-${d.id}`} x={d.cx + (NUDGE[d.id]?.[0] ?? 0)} y={d.cy + (NUDGE[d.id]?.[1] ?? 0)} textAnchor="middle" dominantBaseline="middle"
                       className={`bdmap-label${d.id === active.id ? " is-active" : ""}`} fontSize={labelSize(d)}>
@@ -261,20 +297,22 @@ export function DistrictMap() {
                     left: view.x + view.k * (active.cx / BD_MAP_W) * stageSize.w,
                     top: view.y + view.k * (active.cy / BD_MAP_H) * stageSize.h,
                   }}>
-                    <strong>{name(active)}</strong>
-                    <span>{ops(active) === null ? tr("To be updated") : `${tr((ops(active) ?? 0).toLocaleString("en-US"))} ${tr("free operations")}`}</span>
+                    <span className="bdmap-tip-name">{name(active)}</span>
+                    <strong className="bdmap-tip-count">{ops(active) === null ? "—" : tr((ops(active) ?? 0).toLocaleString("en-US"))}</strong>
+                    <span>{ops(active) === null ? tr("Operation number not added yet") : tr("free operations")}</span>
                   </div>
                 )}
                 <div className="bdmap-move-hint"><i className="fa fa-arrows-up-down-left-right"></i><T d="Drag to move · Ctrl + scroll or pinch to zoom" /></div>
               </div>
               <div className="bdmap-legend">
+                <span className="bdmap-legend-badge"><i>125</i><T d="Number = free operations in that district" /></span>
+                <span className="bdmap-legend-badge is-empty"><i>—</i><T d="Number not added yet" /></span>
                 {DIVISIONS.map((div) => (
                   <span key={div} className="bdmap-legend-div">
                     <i style={{ background: `hsl(${DIVISION_HUES[div]![0]} ${DIVISION_HUES[div]![1]}% 68%)` }}></i>
                     <T d={`${div} Division`} />
                   </span>
                 ))}
-                <span className="bdmap-legend-ops"><i></i><T d="Operations recorded" /></span>
               </div>
             </div>
           </div>
@@ -284,7 +322,7 @@ export function DistrictMap() {
               <select id="bdmap-select" className="form-select bdmap-select" value={selectedId}
                 onChange={(e) => { setSelectedId(e.target.value); setHoverId(null); }}>
                 {bdDistricts.map((d) => (
-                  <option key={d.id} value={d.id}>{name(d)}{lang === "bn" ? ` (${d.en})` : ` (${d.bn})`}</option>
+                  <option key={d.id} value={d.id}>{name(d)} — {ops(d) === null ? "—" : tr((ops(d) ?? 0).toLocaleString("en-US"))}</option>
                 ))}
               </select>
               <div className="bdmap-active">
@@ -294,17 +332,41 @@ export function DistrictMap() {
                   <p>{lang === "bn" ? active.en : active.bn} · <T d={`${active.division} Division`} /></p>
                 </div>
               </div>
-              <div className="bdmap-stats">
-                {statBox("Free Operations", activeStats?.operations, "fa-eye")}
+              <div className="bdmap-ops-hero">
+                <span className="bdmap-ops-hero-label"><i className="fa fa-eye"></i><T d="Free operations in this district" /></span>
+                <strong>{ops(active) === null ? "—" : tr((ops(active) ?? 0).toLocaleString("en-US"))}</strong>
+                <span>{ops(active) === null
+                  ? <T d="Operation number not added yet for this district." />
+                  : <T d="free operations done by DUS here" />}</span>
+              </div>
+              <div className="bdmap-stats bdmap-stats-two">
                 {statBox("Eye Camps", activeStats?.camps, "fa-campground")}
                 {statBox("Patients Served", activeStats?.patients, "fa-users")}
               </div>
               {activeStats?.note?.trim() ? <p className="bdmap-note"><T d={activeStats.note.trim()} /></p> : null}
               <div className="bdmap-totals">
-                <div><strong>{totalOps > 0 ? tr(totalOps.toLocaleString("en-US")) : tr("64")}</strong><span><T d={totalOps > 0 ? "Operations on this map" : "Districts on this map"} /></span></div>
-                <div><strong>{tr(String(covered))}<small> / {tr("64")}</small></strong><span><T d="Districts with DUS work recorded" /></span></div>
-                <div><strong>{totalCamps > 0 ? tr(totalCamps.toLocaleString("en-US")) : tr("8")}</strong><span><T d={totalCamps > 0 ? "Eye camps on this map" : "Divisions covered"} /></span></div>
+                <div><strong>{totalOps > 0 ? tr(totalOps.toLocaleString("en-US")) : "—"}</strong><span><T d="Total operations (all districts)" /></span></div>
+                <div><strong>{tr(String(covered))}<small> / {tr("64")}</small></strong><span><T d="Districts with operations" /></span></div>
+                <div><strong>{totalCamps > 0 ? tr(totalCamps.toLocaleString("en-US")) : "—"}</strong><span><T d="Eye camps on this map" /></span></div>
               </div>
+              {summary.top.length > 0 ? (
+                <div className="bdmap-top">
+                  <h4><T d="Districts with the most operations" /></h4>
+                  {summary.top.map((r, i) => (
+                    <button key={r.district.id} type="button" className={r.district.id === selectedId ? "is-active" : ""}
+                      onClick={() => zoomToDistrict(r.district)}>
+                      <span className="bdmap-top-rank">{tr(String(i + 1))}</span>
+                      <span className="bdmap-top-name">{name(r.district)}</span>
+                      <strong>{tr(r.operations.toLocaleString("en-US"))}</strong>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <p className="bdmap-empty">
+                  <i className="fa fa-circle-info me-2"></i>
+                  <T d="District-wise operation numbers are not added yet. When they are added from Admin → Achievements → Operations by district (map), every district badge, the total and the top-districts list will show here automatically." />
+                </p>
+              )}
               <p className="bdmap-hint"><i className="fa fa-hand-pointer me-2"></i><T d="Hover, tap or search a district — its details will show here." /></p>
             </div>
           </div>
