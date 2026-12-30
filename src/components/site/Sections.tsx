@@ -21,20 +21,6 @@ export function ServicesGrid() {
         <p className="svc-seva-lead">
           <T k="svcgrid.lead" d="From village eye camps to free surgery, DUS stands beside poor and needy people at every step of care." />
         </p>
-        <div className="svc-seva-path" aria-label="All our services">
-          <span className="svc-seva-path-label"><i className="fa fa-hand-holding-heart"></i><T k="svcgrid.path" d="All Our Services" line /></span>
-          <ol>
-            {services.map((s, i) => (
-              <li key={s.slug}>
-                <Link to="/services/$slug" params={{ slug: s.slug }} className="svc-seva-chip">
-                  <span className="svc-seva-chip-icon"><i className={`fa ${s.icon}`}></i></span>
-                  <span className="svc-seva-chip-text"><T k={`services.${i}.title`} d={s.title} /></span>
-                  <i className="fa fa-arrow-right svc-seva-chip-arrow"></i>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
         <div className="svc-seva-grid">
           {services.map((s, i) => (
             <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }} className="svc-seva-card">
