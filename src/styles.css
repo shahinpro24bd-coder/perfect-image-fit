@@ -1342,3 +1342,85 @@ html[lang="bn"] .bdmap-search-label { font-family: "Anek Bangla", "Noto Sans Ben
   .bdmap-totals strong { font-size: 1.25rem; }
   .bdmap-ops-hero strong { font-size: 2.7rem; }
 }
+
+/* ===== Donate ===== */
+.qn-donate { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.3rem; background: linear-gradient(135deg, #e2136e, #c2185b); color: #fff; text-decoration: none; font-family: "Teko", sans-serif; font-size: 1.2rem; letter-spacing: 1.5px; text-transform: uppercase; box-shadow: 0 10px 24px -10px rgba(226,19,110,.7); transition: transform .25s, box-shadow .25s; }
+.qn-donate:hover, .qn-donate.is-active { color: #fff; transform: translateY(-2px); box-shadow: 0 16px 30px -10px rgba(226,19,110,.8); }
+.qn-donate i { font-size: .95rem; animation: donBeat 1.6s ease-in-out infinite; }
+@keyframes donBeat { 0%,100% { transform: scale(1); } 25% { transform: scale(1.25); } 45% { transform: scale(1); } }
+.qn-drawer-donate { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .95rem; background: linear-gradient(135deg, #e2136e, #c2185b); color: #fff; text-decoration: none; font-family: "Teko", sans-serif; font-size: 1.3rem; letter-spacing: 1.5px; text-transform: uppercase; }
+.qn-drawer-donate:hover { color: #fff; }
+.ft-donate-link { color: #ff5c9e !important; font-weight: 600; }
+@media (max-width: 575.98px) { .qn-donate { padding: .6rem .9rem; font-size: 1.05rem; } .qn-actions { gap: .55rem; } }
+
+.don-hero { padding: 4.5rem 0 5rem; background: linear-gradient(180deg, #fdf2f7, #fff 70%); }
+.don-lead { font-size: 1.12rem; color: #444; }
+.don-trust { display: flex; gap: .9rem; align-items: flex-start; margin-top: 1.8rem; padding: 1.1rem 1.25rem; background: #fff; border: 1px solid rgba(26,111,209,.2); border-left: 4px solid var(--primary); color: #444; }
+.don-trust i { color: var(--primary); font-size: 1.3rem; margin-top: .15rem; }
+.don-trust a { font-weight: 600; white-space: nowrap; }
+.don-card { background: #fff; border-radius: 20px; padding: 2rem; box-shadow: 0 30px 60px -25px rgba(194,24,91,.35); border: 1px solid rgba(226,19,110,.18); position: sticky; top: 110px; }
+.don-card-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.don-card-head h2 { font-size: 1.9rem; line-height: 1; color: var(--dark); }
+.don-card-head small { color: #888; }
+.don-bkash-badge { background: #e2136e; color: #fff; font-weight: 800; font-style: italic; font-size: 1.35rem; padding: .55rem 1rem; border-radius: 12px; letter-spacing: .5px; }
+.don-number { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: 1.2rem 1rem; background: #fdf2f7; border: 2px dashed rgba(226,19,110,.45); border-radius: 16px; cursor: pointer; transition: background .25s, border-color .25s; }
+.don-number:hover { background: #fce4ef; border-color: #e2136e; }
+.don-number-label { font-size: .82rem; letter-spacing: 1.5px; text-transform: uppercase; color: #c2185b; font-weight: 600; }
+.don-number strong { font-size: clamp(2rem, 7vw, 2.9rem); letter-spacing: 2px; color: #a30f52; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.don-copy-btn { width: 100%; margin-top: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: 1rem 1.5rem; border: 0; border-radius: 14px; background: linear-gradient(135deg, #e2136e, #c2185b); color: #fff; font-size: 1.08rem; font-weight: 700; cursor: pointer; box-shadow: 0 14px 28px -12px rgba(226,19,110,.75); transition: transform .2s; }
+.don-copy-btn:hover { transform: translateY(-2px); color: #fff; }
+.don-amounts { margin-top: 1.6rem; }
+.don-amounts-label { display: block; font-size: .9rem; color: #666; margin-bottom: .7rem; }
+.don-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.don-chip { padding: .8rem .3rem; border-radius: 12px; border: 2px solid rgba(26,111,209,.25); background: #fff; color: var(--dark); font-weight: 700; font-size: 1.05rem; cursor: pointer; transition: .2s; }
+.don-chip:hover { border-color: var(--primary); }
+.don-chip.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.don-amount-note { margin: .8rem 0 0; color: #1a7a3c; font-weight: 600; text-align: center; }
+
+.don-steps-band { padding: 5rem 0; background: var(--light, #f4f8fd); }
+.don-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
+.don-step { position: relative; background: #fff; border-radius: 16px; padding: 2rem 1.25rem 1.5rem; text-align: center; box-shadow: 0 16px 34px -22px rgba(11,37,88,.35); }
+.don-step-num { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); width: 34px; height: 34px; border-radius: 50%; background: #e2136e; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.don-step-icon { display: inline-flex; width: 58px; height: 58px; border-radius: 50%; align-items: center; justify-content: center; background: rgba(226,19,110,.1); color: #c2185b; font-size: 1.35rem; margin-bottom: 1rem; }
+.don-step h3 { font-size: 1.35rem; color: var(--dark); }
+.don-step p { color: #666; margin: 0; font-size: .95rem; }
+
+.don-uses { padding: 5rem 0 5.5rem; background: #fff; }
+.don-use-card { height: 100%; background: #fdf7fa; border: 1px solid rgba(226,19,110,.14); border-radius: 16px; padding: 1.8rem 1.5rem; transition: transform .25s, box-shadow .25s; }
+.don-use-card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -24px rgba(194,24,91,.45); }
+.don-use-icon { display: inline-flex; width: 58px; height: 58px; border-radius: 16px; align-items: center; justify-content: center; background: linear-gradient(135deg, #e2136e, #c2185b); color: #fff; font-size: 1.35rem; margin-bottom: 1.1rem; }
+.don-use-card h3 { font-size: 1.45rem; color: var(--dark); }
+.don-use-card p { color: #666; margin: 0; }
+.don-final { margin-top: 3.5rem; text-align: center; background: linear-gradient(135deg, #0b2558, #123a7d); color: #fff; border-radius: 20px; padding: 3rem 1.5rem; }
+.don-final h2 { color: #fff; font-size: clamp(1.7rem, 4vw, 2.4rem); max-width: 720px; margin: 0 auto 1rem; }
+.don-final p { font-size: 1.15rem; }
+.don-final p strong { letter-spacing: 1.5px; font-variant-numeric: tabular-nums; }
+.don-copy-btn--light { width: auto; margin-top: 0; }
+.don-wa-btn { display: inline-flex; align-items: center; gap: .6rem; padding: 1rem 1.5rem; border-radius: 14px; border: 2px solid rgba(255,255,255,.5); color: #fff; font-weight: 700; text-decoration: none; }
+.don-wa-btn:hover { color: #fff; border-color: #25d366; background: rgba(37,211,102,.15); }
+
+.don-strip { background: linear-gradient(120deg, #a30f52, #e2136e 55%, #f06292); color: #fff; }
+.don-strip-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-top: 2.4rem; padding-bottom: 2.4rem; }
+.don-strip-kicker { font-family: "Teko", sans-serif; letter-spacing: 3px; text-transform: uppercase; font-size: 1.05rem; opacity: .92; }
+.don-strip-text h2 { color: #fff; font-size: clamp(1.6rem, 3.4vw, 2.3rem); margin: .3rem 0 .4rem; }
+.don-strip-text p { margin: 0; font-size: 1.05rem; }
+.don-strip-text p strong { letter-spacing: 1.5px; font-variant-numeric: tabular-nums; }
+.don-strip-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: .6rem; background: #fff; color: #c2185b; font-weight: 800; font-size: 1.12rem; padding: 1rem 1.9rem; border-radius: 999px; text-decoration: none; box-shadow: 0 16px 32px -14px rgba(0,0,0,.45); transition: transform .2s; }
+.don-strip-btn:hover { color: #a30f52; transform: translateY(-2px) scale(1.02); }
+
+@media (max-width: 991.98px) {
+  .don-card { position: static; }
+  .don-steps { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
+  .don-step:last-child { grid-column: span 2; }
+  .don-strip-inner { flex-direction: column; text-align: center; }
+}
+@media (max-width: 575.98px) {
+  .don-hero { padding: 2.8rem 0 3.5rem; }
+  .don-card { padding: 1.4rem 1.1rem; border-radius: 16px; }
+  .don-chips { grid-template-columns: repeat(2, 1fr); }
+  .don-chip { padding: 1rem .3rem; font-size: 1.15rem; }
+  .don-steps { grid-template-columns: 1fr; }
+  .don-step:last-child { grid-column: auto; }
+  .don-copy-btn--light, .don-wa-btn { width: 100%; justify-content: center; }
+  .don-strip-btn { width: 100%; justify-content: center; padding: 1.1rem; }
+}

@@ -178,6 +178,9 @@ export function Navbar() {
               <span className="qn-call-icon"><i className="fa fa-phone-alt"></i></span>
               <span className="qn-call-text"><small><T d={"Call Us"} /></small><strong>{company.phone}</strong></span>
             </a>
+            <Link to="/donate" className="qn-donate" activeProps={{ className: "qn-donate is-active" }}>
+              <i className="fa fa-heart"></i><span><T d={"Donate"} /></span>
+            </Link>
             <Link to="/contact" className="qn-cta">
               <span><T d={"Get Help"} /></span><i className="fa fa-arrow-right"></i>
             </Link>
@@ -193,13 +196,14 @@ export function Navbar() {
         <div className="qn-drawer-backdrop" onClick={close} />
         <aside className="qn-drawer-panel">
           <div className="qn-drawer-kicker"><T d={"Navigation"} /></div>
-          {[...navLinks, ...moreLinks, { to: "/contact", label: "Contact" } as const].map((l, i) => (
+          {[...navLinks, ...moreLinks, { to: "/donate", label: "Donate" }, { to: "/contact", label: "Contact" } as const].map((l, i) => (
             <Link key={l.to} to={l.to} className="qn-drawer-link" activeProps={{ className: "qn-drawer-link is-active" }}
               activeOptions={{ exact: l.to === "/" }} onClick={close} style={{ transitionDelay: open ? `${80 + i * 45}ms` : "0ms" }}>
               <em><T d={String(i + 1).padStart(2, "0")} /></em><T d={l.label} /><i className="fa fa-arrow-right"></i>
             </Link>
           ))}
           <div className="qn-drawer-foot">
+            <Link to="/donate" className="qn-drawer-donate" onClick={close}><i className="fa fa-heart"></i> <T d={"Donate For Sight"} /></Link>
             <a href={company.phoneHref} className="qn-cta w-100 justify-content-center"><i className="fa fa-phone-alt"></i><span>{company.phone}</span></a>
             <a href={company.whatsappHref} target="_blank" rel="noreferrer" className="qn-drawer-wa"><i className="fab fa-whatsapp"></i> <T d={"Chat on WhatsApp"} /></a>
           </div>
@@ -288,6 +292,7 @@ export function Footer() {
             <Link className="btn btn-link" to="/volunteer"><T d={"Volunteer"} /></Link>
             <Link className="btn btn-link" to="/stories"><T d={"Patient Stories"} /></Link>
             <Link className="btn btn-link" to="/visitors"><T d={"Visitors"} /></Link>
+            <Link className="btn btn-link ft-donate-link" to="/donate"><i className="fa fa-heart me-2"></i><T d={"Donate"} /></Link>
             <Link className="btn btn-link" to="/contact"><T d={"Contact Us"} /></Link>
           </div>
           <div className="col-lg-3 col-md-6">

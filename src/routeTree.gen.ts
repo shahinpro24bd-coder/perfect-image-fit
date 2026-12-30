@@ -16,6 +16,7 @@ import { Route as AmcRouteImport } from './routes/amc'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CampaignsRouteImport } from './routes/campaigns'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DonateRouteImport } from './routes/donate'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as JourneyRouteImport } from './routes/journey'
 import { Route as ProjectsRouteImport } from './routes/projects'
@@ -60,6 +61,11 @@ const CampaignsRoute = CampaignsRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonateRoute = DonateRouteImport.update({
+  id: '/donate',
+  path: '/donate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesRoute = IndustriesRouteImport.update({
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/campaigns': typeof CampaignsRoute
   '/contact': typeof ContactRoute
+  '/donate': typeof DonateRoute
   '/industries': typeof IndustriesRoute
   '/journey': typeof JourneyRoute
   '/projects': typeof ProjectsRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/campaigns': typeof CampaignsRoute
   '/contact': typeof ContactRoute
+  '/donate': typeof DonateRoute
   '/industries': typeof IndustriesRoute
   '/journey': typeof JourneyRoute
   '/projects': typeof ProjectsRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/campaigns': typeof CampaignsRoute
   '/contact': typeof ContactRoute
+  '/donate': typeof DonateRoute
   '/industries': typeof IndustriesRoute
   '/journey': typeof JourneyRoute
   '/projects': typeof ProjectsRoute
@@ -187,6 +196,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/campaigns'
     | '/contact'
+    | '/donate'
     | '/industries'
     | '/journey'
     | '/projects'
@@ -206,6 +216,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/campaigns'
     | '/contact'
+    | '/donate'
     | '/industries'
     | '/journey'
     | '/projects'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/campaigns'
     | '/contact'
+    | '/donate'
     | '/industries'
     | '/journey'
     | '/projects'
@@ -247,6 +259,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CampaignsRoute: typeof CampaignsRoute
   ContactRoute: typeof ContactRoute
+  DonateRoute: typeof DonateRoute
   IndustriesRoute: typeof IndustriesRoute
   JourneyRoute: typeof JourneyRoute
   ProjectsRoute: typeof ProjectsRoute
@@ -307,6 +320,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donate': {
+      id: '/donate'
+      path: '/donate'
+      fullPath: '/donate'
+      preLoaderRoute: typeof DonateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries': {
@@ -410,6 +430,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CampaignsRoute: CampaignsRoute,
   ContactRoute: ContactRoute,
+  DonateRoute: DonateRoute,
   IndustriesRoute: IndustriesRoute,
   JourneyRoute: JourneyRoute,
   ProjectsRoute: ProjectsRoute,

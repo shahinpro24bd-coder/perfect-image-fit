@@ -46,6 +46,7 @@ export const sitePages = [
   { key: "campaigns", name: "Campaigns", path: "/campaigns", icon: "fa-bullhorn", desc: "Upcoming, recent and past eye camps" },
   { key: "volunteer", name: "Volunteer", path: "/volunteer", icon: "fa-hands-helping", desc: "Volunteer registration" },
   { key: "stories", name: "Patient Stories", path: "/stories", icon: "fa-heart", desc: "Operated patient stories and videos" },
+  { key: "donate", name: "Donate", path: "/donate", icon: "fa-hand-holding-heart", desc: "bKash donation page" },
 ];
 
 type FaqDraft = { q: string; a: string; qBn: string; aBn: string };

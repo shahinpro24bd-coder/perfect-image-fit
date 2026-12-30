@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { SectionTitle } from "@/components/site/Layout";
 import { Achievements, ActivitiesCarousel, Hospitals, Partners } from "@/components/site/DusSections";
 import { DistrictMap } from "@/components/site/DistrictMap";
+import { DonateStrip } from "@/components/site/pages/DonatePage";
 import { Slots } from "@/components/site/Blocks";
 import { CtaBanner, Faq, Process, QuoteSection, ServicesGrid, WhoWeServe, WhyUs } from "@/components/site/Sections";
 
@@ -182,6 +183,7 @@ export function HomeContent() {
       <Achievements />
       <Hospitals />
       <DistrictMap />
+      <DonateStrip />
 
       <ServicesGrid />
       <section className="container-xxl py-5">
