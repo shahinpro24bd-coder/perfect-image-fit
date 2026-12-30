@@ -26,6 +26,9 @@ describe("Donation page", () => {
       "Number coming soon",
       "Where Your Donation Goes",
       "Donate Now",
+      "Choose a payment option",
+      "All options",
+      "Number (tap to copy)",
     ];
     for (const t of texts) {
       expect(translate("bn", t)).not.toBe(t);

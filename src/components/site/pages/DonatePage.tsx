@@ -1,7 +1,8 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Slots } from "@/components/site/Blocks";
-import { EditContext, Img, Photos, T, useContent } from "@/lib/editable";
+import { PageHeader, SectionTitle } from "@/components/site/Layout";
+import { EditContext, Img, T } from "@/lib/editable";
 import { useCompany } from "@/lib/use-company";
 import { realPhotos } from "@/lib/verified-reports";
 import { listKey, paymentsList, useList } from "@/lib/lists";
@@ -34,12 +35,20 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-const steps = [
-  "Open the bKash app",
+const mobileSteps = [
+  "Open the app",
   "Tap Send Money",
-  "Enter our bKash number",
+  "Enter our number",
   "Write your amount",
   "Confirm with your PIN",
+];
+
+const bankSteps = [
+  "Open your bank app or visit a branch",
+  "Choose fund transfer",
+  "Enter our account number",
+  "Write your amount",
+  "Confirm the transfer",
 ];
 
 const uses = [
@@ -70,15 +79,15 @@ const uses = [
 ];
 
 /** Brand look of each payment method. Numbers come from the admin payment list, never from here. */
-const methodLook: Record<string, { label: string; sub: string; cls: string }> = {
-  bkash: { label: "bKash", sub: "Send Money", cls: "is-bkash" },
-  bank: { label: "Bank Account", sub: "Direct bank transfer", cls: "is-bank" },
-  nagad: { label: "Nagad", sub: "Send Money", cls: "is-nagad" },
-  rocket: { label: "Rocket", sub: "Send Money", cls: "is-rocket" },
-  upay: { label: "Upay", sub: "Send Money", cls: "is-upay" },
+const methodLook: Record<string, { label: string; sub: string; cls: string; icon: string }> = {
+  bkash: { label: "bKash", sub: "Send Money", cls: "is-bkash", icon: "fa-mobile-alt" },
+  bank: { label: "Bank Account", sub: "Direct bank transfer", cls: "is-bank", icon: "fa-university" },
+  nagad: { label: "Nagad", sub: "Send Money", cls: "is-nagad", icon: "fa-mobile-alt" },
+  rocket: { label: "Rocket", sub: "Send Money", cls: "is-rocket", icon: "fa-mobile-alt" },
+  upay: { label: "Upay", sub: "Send Money", cls: "is-upay", icon: "fa-mobile-alt" },
 };
 
-/** Light fade-up when a block scrolls into view. */
+/** Light fade-up when a block scrolls into view; content is never fully hidden. */
 function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(false);
@@ -99,24 +108,51 @@ function Reveal({ children, className = "", delay = 0 }: { children: React.React
   );
 }
 
-export function DonatePage() {
-  const company = useCompany();
-  const edit = useContext(EditContext);
-  const { get } = useContent();
+function usePayments(): PaymentItem[] {
   const saved = useList<PaymentItem>(paymentsList);
   // Always show the five methods in this order; a missing saved row falls back to the built-in.
-  const payments = defaultPayments.map((d) => saved.find((p) => p.method === d.method) ?? d);
-  const bkash = payments[0]!;
-  const bkashNumber = bkash.number.trim() || BKASH_NUMBER;
+  return defaultPayments.map((d) => saved.find((p) => p.method === d.method) ?? d);
+}
 
-  const [copied, setCopied] = useState<string | null>(null);
+/**
+ * Donate flow Shahin asked for: Donate Now -> choose a payment option ->
+ * the number for that option appears with a copy button.
+ */
+export function DonateModal({ open, onClose, payments }: { open: boolean; onClose: () => void; payments: PaymentItem[] }) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
   const [amount, setAmount] = useState<number | null>(null);
   const [amountCopied, setAmountCopied] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
-  const onCopy = async (key: string, text: string) => {
-    if (await copyText(text)) {
-      setCopied(key);
-      window.setTimeout(() => setCopied((c) => (c === key ? null : c)), 3000);
+  useEffect(() => {
+    if (!open) return;
+    setSelected(null);
+    setCopied(false);
+    setAmount(null);
+    setAmountCopied(false);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  const current = payments.find((p) => p.method === selected) ?? null;
+  const currentLook = current ? (methodLook[current.method] ?? methodLook.bkash!) : null;
+  const isBank = current?.method === "bank";
+  const number = current ? (current.number.trim() || (current.method === "bkash" ? BKASH_NUMBER : "")) : "";
+
+  const onCopy = async () => {
+    if (number && (await copyText(number))) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 3000);
     }
   };
 
@@ -125,7 +161,163 @@ export function DonatePage() {
     setAmountCopied(await copyText(String(value)));
   };
 
-  /** In the admin page editor each payment card becomes typing boxes saved to the payment list. */
+  const pick = (method: string) => {
+    setSelected(method);
+    setCopied(false);
+    setAmount(null);
+    setAmountCopied(false);
+  };
+
+  return (
+    <div className="don3-overlay" onClick={onClose} role="presentation">
+      <div
+        className="don3-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Donate"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="don3-head">
+          {current ? (
+            <button type="button" className="don3-back" onClick={() => setSelected(null)}>
+              <i className="fa fa-arrow-left" aria-hidden="true"></i> <T d={"All options"} />
+            </button>
+          ) : (
+            <span className="don3-head-kicker"><i className="fa fa-heart" aria-hidden="true"></i> <T d={"Donate For Sight"} /></span>
+          )}
+          <button type="button" ref={closeRef} className="don3-close" onClick={onClose} aria-label="Close">
+            <i className="fa fa-times" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        {!current && (
+          <div className="don3-body" key="options">
+            <h2 className="don3-title"><T d={"Choose a payment option"} /></h2>
+            <p className="don3-sub"><T d={"Select how you want to donate. The number will appear next."} /></p>
+            <div className="don3-options">
+              {payments.map((p) => {
+                const look = methodLook[p.method] ?? methodLook.bkash!;
+                const active = p.number.trim() !== "" || p.method === "bkash";
+                return (
+                  <button
+                    key={p.method}
+                    type="button"
+                    className={`don3-option ${look.cls}`}
+                    onClick={() => pick(p.method)}
+                  >
+                    <span className="don3-option-badge"><T d={look.label} /></span>
+                    <span className="don3-option-text">
+                      <strong><T d={look.label} /></strong>
+                      <small>
+                        <T d={look.sub} />
+                        {active
+                          ? <> · <span className="don3-option-on"><T d={"Available now"} /></span></>
+                          : <> · <T d={"Coming soon"} /></>}
+                      </small>
+                    </span>
+                    <i className="fa fa-chevron-right don3-option-arrow" aria-hidden="true"></i>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="don3-note"><i className="fa fa-shield-alt" aria-hidden="true"></i> <T d={"Registered non-profit (Reg. No. Dha-08926)"} /></p>
+          </div>
+        )}
+
+        {current && currentLook && (
+          <div className="don3-body" key={current.method}>
+            <div className={`don3-detail-head ${currentLook.cls}`}>
+              <span className="don3-option-badge is-big"><T d={currentLook.label} /></span>
+              <div>
+                <h2 className="don3-title mb-0"><T d={currentLook.label} /></h2>
+                <p className="don3-sub mb-0"><T d={currentLook.sub} /></p>
+              </div>
+            </div>
+
+            {number ? (
+              <>
+                {isBank && current.accountName.trim() && (
+                  <p className="don2-method-row"><span><T d={"Account name"} /></span><strong>{current.accountName}</strong></p>
+                )}
+                <button type="button" className={`don3-number ${currentLook.cls}`} onClick={() => void onCopy()} aria-label={number}>
+                  <span className="don-number-label">
+                    <T d={isBank ? "Account Number (tap to copy)" : "Number (tap to copy)"} />
+                  </span>
+                  <strong>{number}</strong>
+                </button>
+
+                <button type="button" className={`don-copy-btn ${copied ? "is-copied" : ""}`} onClick={() => void onCopy()}>
+                  <i className={`fa ${copied ? "fa-check" : "fa-copy"}`} aria-hidden="true"></i>
+                  {copied
+                    ? <T d={"Number copied!"} />
+                    : <T d={isBank ? "Copy Account Number" : "Copy Number"} />}
+                </button>
+
+                {isBank && current.bank.trim() && (
+                  <p className="don2-method-row"><span><T d={"Bank"} /></span><strong>{current.bank}</strong></p>
+                )}
+                {isBank && current.branch.trim() && (
+                  <p className="don2-method-row"><span><T d={"Branch"} /></span><strong>{current.branch}</strong></p>
+                )}
+                {current.note.trim() && <p className="don2-method-note">{current.note}</p>}
+
+                <div className="don-amounts">
+                  <span className="don-amounts-label"><T d={"Choose an amount (suggestion only — give any amount you wish)"} /></span>
+                  <div className="don-chips" role="group">
+                    {AMOUNTS.map((value) => (
+                      <button
+                        key={value}
+                        type="button"
+                        className={`don-chip ${amount === value ? "is-active" : ""}`}
+                        aria-pressed={amount === value}
+                        onClick={() => void onPickAmount(value)}
+                      >
+                        ৳{value.toLocaleString("en-IN")}
+                      </button>
+                    ))}
+                  </div>
+                  {amount !== null && (
+                    <p className="don-amount-note">
+                      <T d={"You chose"} /> ৳{amount.toLocaleString("en-IN")}
+                      {amountCopied
+                        ? <> — <T d={"amount copied, paste it in the app."} /></>
+                        : <> — <T d={"write this amount in the app."} /></>}
+                    </p>
+                  )}
+                </div>
+
+                <ol className="don2-mini-steps">
+                  {(isBank ? bankSteps : mobileSteps).map((s, i) => (
+                    <li key={s}><span>{i + 1}</span> <T d={s} /></li>
+                  ))}
+                </ol>
+                <p className="don2-impact-line"><i className="fa fa-heart" aria-hidden="true"></i> <T d={"Every taka goes to free eye treatment for poor patients."} /></p>
+              </>
+            ) : (
+              <div className="don3-soon">
+                <span className="don3-soon-icon"><i className="fa fa-clock" aria-hidden="true"></i></span>
+                <h3><T d={"Number coming soon"} /></h3>
+                <p><T d={"We are adding this option. Until then, please donate by bKash."} /></p>
+                <button type="button" className="don3-bkash-btn" onClick={() => pick("bkash")}>
+                  <i className="fa fa-hand-holding-heart" aria-hidden="true"></i> <T d={"Donate by bKash"} />
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function DonatePage() {
+  const company = useCompany();
+  const edit = useContext(EditContext);
+  const payments = usePayments();
+  const [modalOpen, setModalOpen] = useState(false);
+  const openModal = () => setModalOpen(true);
+
+  /** In the admin page editor the payment methods stay editable typing boxes. */
   const setPayment = (method: string, key: keyof PaymentItem, value: string) => {
     edit.setJson(listKey(paymentsList.name), payments.map((p) => (p.method === method ? { ...p, [key]: value } : p)));
   };
@@ -141,112 +333,66 @@ export function DonatePage() {
     />
   );
 
-  const heroPhoto = realPhotos.patients;
+  const donateBtn = (cls = "") => (
+    <button type="button" className={`don3-now-btn ${cls}`} onClick={openModal}>
+      <i className="fa fa-hand-holding-heart" aria-hidden="true"></i> <T d={"Donate Now"} />
+    </button>
+  );
 
   return (
     <Slots page="donate">
-      <div className="don2-page">
-        {/* ===== Hero: real patients photo + floating bKash card ===== */}
-        <section className="don2-hero">
-          <Img className="don2-hero-bg" src={heroPhoto.image} alt={heroPhoto.alt} bg />
-          <Photos field={heroPhoto.image} current={get(heroPhoto.image, heroPhoto.image)} alt={heroPhoto.alt} label="Background photo: change / add photos" className="xg-bg" />
-          <div className="don2-hero-shade" aria-hidden="true" />
-          <div className="container don2-hero-inner">
+      <div className="don3-page">
+        <PageHeader title="Donate" crumb="Donate" image={realPhotos.patients.image} />
+
+        {/* ===== Intro: same structure as About page ===== */}
+        <div className="band py-5 ab-section">
+          <div className="ab-gridbg" aria-hidden="true" />
+          <div className="container position-relative">
             <div className="row g-5 align-items-center">
               <div className="col-lg-6">
-                <span className="don2-kicker"><i className="fa fa-heart" aria-hidden="true"></i> <T d={"Donate For Sight"} /></span>
-                <h1 className="don2-title"><T d={"Give Someone Their Sight Back"} /></h1>
-                <p className="don2-sub">
+                <div className="ab-media">
+                  <span className="ab-frame" aria-hidden="true" />
+                  <span className="why-tick why-tick-tl" aria-hidden="true" />
+                  <span className="why-tick why-tick-tr" aria-hidden="true" />
+                  <Img className="ab-img-main" src={realPhotos.examination.image} alt={realPhotos.examination.alt} />
+                  <Img className="ab-img-sub" src={realPhotos.baniachongEye.image} alt={realPhotos.baniachongEye.alt} />
+                  <span className="ab-vert" aria-hidden="true"><T d={"DUS · Dhaka · Bangladesh"} /></span>
+                </div>
+              </div>
+              <div className="col-lg-6">
+                <div className="why-kicker"><span><T d={"Donate For Sight"} /></span></div>
+                <h2 className="display-5 mb-3"><T d={"Give Someone Their Sight Back"} /></h2>
+                <p className="ab-lead mb-4">
                   <T d={"One free cataract operation can return the light to a person's eyes — a mother can see her children's faces again, an old father can walk on his own again. Dristy Unnayan Sangstha (DUS) gives free eye treatment and free cataract surgery to poor and needy people across Bangladesh."} />
                 </p>
-                <div className="don2-hero-points">
+                <p className="ab-text mb-4">
+                  <T d={"Many of our patients are too poor to pay for an operation. Your donation, small or big, helps us treat them free of cost. Please donate and stand beside humanity."} />
+                </p>
+                <div className="don3-points">
                   <span><i className="fa fa-eye" aria-hidden="true"></i> <T d={"Free cataract surgery for poor patients"} /></span>
                   <span><i className="fa fa-shield-alt" aria-hidden="true"></i> <T d={"Registered non-profit (Reg. No. Dha-08926)"} /></span>
                   <span><i className="fa fa-hand-holding-heart" aria-hidden="true"></i> <T d={"Small or big — every taka helps"} /></span>
                 </div>
-              </div>
-
-              <div className="col-lg-6">
-                <div className="don2-card" id="bkash-card">
-                  <div className="don2-card-head">
-                    <span className="don-bkash-badge" aria-hidden="true">bKash</span>
-                    <div>
-                      <h2><T d={"Donate by bKash"} /></h2>
-                      <small><T d={"Send Money to this number"} /></small>
-                    </div>
-                    <span className="don2-live-dot" aria-hidden="true"></span>
-                  </div>
-
-                  <button type="button" className="don2-number" onClick={() => void onCopy("bkash", bkashNumber)} aria-label={bkashNumber}>
-                    <span className="don-number-label"><T d={"bKash Number (tap to copy)"} /></span>
-                    <strong>{bkashNumber}</strong>
-                  </button>
-
-                  <button type="button" className={`don-copy-btn ${copied === "bkash" ? "is-copied" : ""}`} onClick={() => void onCopy("bkash", bkashNumber)}>
-                    <i className={`fa ${copied === "bkash" ? "fa-check" : "fa-copy"}`} aria-hidden="true"></i>
-                    {copied === "bkash" ? <T d={"Number copied! Now paste it in the bKash app."} /> : <T d={"Copy Number"} />}
-                  </button>
-
-                  <div className="don-amounts">
-                    <span className="don-amounts-label"><T d={"Choose an amount (suggestion only — give any amount you wish)"} /></span>
-                    <div className="don-chips" role="group">
-                      {AMOUNTS.map((value) => (
-                        <button
-                          key={value}
-                          type="button"
-                          className={`don-chip ${amount === value ? "is-active" : ""}`}
-                          aria-pressed={amount === value}
-                          onClick={() => void onPickAmount(value)}
-                        >
-                          ৳{value.toLocaleString("en-IN")}
-                        </button>
-                      ))}
-                    </div>
-                    <p className="don2-impact-line"><i className="fa fa-heart" aria-hidden="true"></i> <T d={"Every taka goes to free eye treatment for poor patients."} /></p>
-                    {amount !== null && (
-                      <p className="don-amount-note">
-                        <T d={"You chose"} /> ৳{amount.toLocaleString("en-IN")}
-                        {amountCopied ? <> — <T d={"amount copied, paste it in the bKash app."} /></> : <> — <T d={"write this amount in the bKash app."} /></>}
-                      </p>
-                    )}
-                  </div>
-
-                  <ol className="don2-mini-steps">
-                    {steps.map((s, i) => (
-                      <li key={s}><span>{i + 1}</span> <T d={s} /></li>
-                    ))}
-                  </ol>
+                <div className="d-flex flex-wrap gap-3 align-items-center">
+                  {donateBtn("is-big")}
+                  <span className="don3-btn-hint"><T d={"bKash, Bank, Nagad, Rocket or Upay — choose inside."} /></span>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* ===== Payment methods ===== */}
-        <section className="don2-methods">
-          <div className="container">
-            <Reveal className="text-center mx-auto don2-head">
-              <h4 className="section-title"><T d={"Ways To Donate"} /></h4>
-              <h2 className="display-6 mb-2"><T d={"Choose How You Want To Give"} /></h2>
-              <p><T d={"Donate through the method that is easiest for you. Tap a number to copy it."} /></p>
-            </Reveal>
-            <div className="don2-method-grid">
-              {payments.map((p, i) => {
-                const look = methodLook[p.method] ?? methodLook.bkash!;
-                const active = p.number.trim() !== "";
-                const isBank = p.method === "bank";
-                return (
-                  <Reveal key={p.method} delay={i * 70}>
-                    <article className={`don2-method ${look.cls} ${active ? "is-active" : "is-soon"}`}>
-                      <div className="don2-method-top">
-                        <span className="don2-method-badge"><T d={look.label} /></span>
-                        {active
-                          ? <span className="don2-method-state is-on"><i className="fa fa-check-circle" aria-hidden="true"></i> <T d={"Available now"} /></span>
-                          : <span className="don2-method-state"><i className="fa fa-clock" aria-hidden="true"></i> <T d={"Coming soon"} /></span>}
-                      </div>
-                      <p className="don2-method-sub"><T d={look.sub} /></p>
-
-                      {edit.edit ? (
+            {edit.edit && (
+              <div className="don3-edit-box">
+                <h3><T d={"Payment methods (admin)"} /></h3>
+                <div className="don2-method-grid">
+                  {payments.map((p) => {
+                    const look = methodLook[p.method] ?? methodLook.bkash!;
+                    const isBank = p.method === "bank";
+                    return (
+                      <article key={p.method} className={`don2-method ${look.cls}`}>
+                        <div className="don2-method-top">
+                          <span className="don2-method-badge"><T d={look.label} /></span>
+                        </div>
+                        <p className="don2-method-sub"><T d={look.sub} /></p>
                         <div className="don2-edit-fields">
                           {isBank && editBox(p, "accountName", "Account name")}
                           {editBox(p, "number", isBank ? "Account number" : "Number")}
@@ -254,47 +400,19 @@ export function DonatePage() {
                           {isBank && editBox(p, "branch", "Branch name")}
                           {editBox(p, "note", "Note (optional)")}
                         </div>
-                      ) : active ? (
-                        <>
-                          {isBank && p.accountName.trim() && (
-                            <p className="don2-method-row"><span><T d={"Account name"} /></span><strong>{p.accountName}</strong></p>
-                          )}
-                          <button type="button" className="don2-method-number" onClick={() => void onCopy(p.method, p.number.trim())} aria-label={p.number.trim()}>
-                            <strong>{p.number.trim()}</strong>
-                            <i className={`fa ${copied === p.method ? "fa-check" : "fa-copy"}`} aria-hidden="true"></i>
-                          </button>
-                          {isBank && p.bank.trim() && (
-                            <p className="don2-method-row"><span><T d={"Bank"} /></span><strong>{p.bank}</strong></p>
-                          )}
-                          {isBank && p.branch.trim() && (
-                            <p className="don2-method-row"><span><T d={"Branch"} /></span><strong>{p.branch}</strong></p>
-                          )}
-                          {p.note.trim() && <p className="don2-method-note">{p.note}</p>}
-                          <button type="button" className={`don2-method-copy ${copied === p.method ? "is-copied" : ""}`} onClick={() => void onCopy(p.method, p.number.trim())}>
-                            {copied === p.method ? <T d={"Number copied!"} /> : <T d={isBank ? "Copy Account Number" : "Copy Number"} />}
-                          </button>
-                        </>
-                      ) : (
-                        <div className="don2-soon">
-                          <strong><T d={"Number coming soon"} /></strong>
-                          <p><T d={"We are adding this option. Until then, please donate by bKash."} /></p>
-                        </div>
-                      )}
-                    </article>
-                  </Reveal>
-                );
-              })}
-            </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
-        </section>
+        </div>
 
-        {/* ===== Impact photo cards ===== */}
+        {/* ===== Where the donation goes ===== */}
         <section className="don2-impact">
           <div className="container">
-            <Reveal className="text-center mx-auto don2-head">
-              <h4 className="section-title"><T d={"Where Your Donation Goes"} /></h4>
-              <h2 className="display-6 mb-0"><T d={"Every Taka Works For A Patient's Eyes"} /></h2>
-            </Reveal>
+            <SectionTitle kicker="Where Your Donation Goes" title="Every Taka Works For A Patient's Eyes" />
             <div className="row g-4">
               {uses.map((u, i) => (
                 <div className="col-lg-3 col-md-6" key={u.title}>
@@ -312,6 +430,7 @@ export function DonatePage() {
                 </div>
               ))}
             </div>
+            <Reveal className="text-center mt-5">{donateBtn("is-big")}</Reveal>
           </div>
         </section>
 
@@ -326,11 +445,9 @@ export function DonatePage() {
                 <T d={"Darkness is not the end. One small operation can bring the morning back to someone's eyes."} />
               </p>
               <p className="don2-quote-sub">
-                <T d={"Many of our patients are too poor to pay for an operation. Your donation, small or big, helps us treat them free of cost. Please donate through bKash and stand beside humanity."} />
+                <T d={"Many of our patients are too poor to pay for an operation. Your donation, small or big, helps us treat them free of cost. Please donate and stand beside humanity."} />
               </p>
-              <a className="don2-quote-btn" href="#bkash-card">
-                <i className="fa fa-hand-holding-heart" aria-hidden="true"></i> <T d={"Donate Now"} />
-              </a>
+              {donateBtn()}
             </Reveal>
           </div>
         </section>
@@ -377,14 +494,9 @@ export function DonatePage() {
             <Reveal>
               <div className="don-final">
                 <h2><T d={"Please donate today — someone is waiting to see the light again."} /></h2>
-                <p>
-                  <T d={"bKash (Send Money):"} /> <strong>{bkashNumber}</strong>
-                </p>
+                <p><T d={"Choose bKash, Bank, Nagad, Rocket or Upay — the number appears with a copy button."} /></p>
                 <div className="d-flex flex-wrap justify-content-center gap-2">
-                  <button type="button" className={`don-copy-btn don-copy-btn--light ${copied === "final" ? "is-copied" : ""}`} onClick={() => void onCopy("final", bkashNumber)}>
-                    <i className={`fa ${copied === "final" ? "fa-check" : "fa-copy"}`} aria-hidden="true"></i>
-                    {copied === "final" ? <T d={"Number copied!"} /> : <T d={"Copy bKash Number"} />}
-                  </button>
+                  {donateBtn("is-light")}
                   <a className="don-wa-btn" href={company.whatsappHref} target="_blank" rel="noreferrer">
                     <i className="fab fa-whatsapp" aria-hidden="true"></i> <T d={"Inform Us on WhatsApp"} />
                   </a>
@@ -394,35 +506,35 @@ export function DonatePage() {
           </div>
         </section>
 
-        {/* ===== Mobile sticky donate bar ===== */}
-        <div className="don2-sticky">
-          <div className="don2-sticky-text">
-            <small><T d={"Donate by bKash"} /></small>
-            <strong>{bkashNumber}</strong>
-          </div>
-          <button type="button" className={`don2-sticky-btn ${copied === "sticky" ? "is-copied" : ""}`} onClick={() => void onCopy("sticky", bkashNumber)}>
-            <i className={`fa ${copied === "sticky" ? "fa-check" : "fa-copy"}`} aria-hidden="true"></i>
-            {copied === "sticky" ? <T d={"Copied!"} /> : <T d={"Copy"} />}
+        {/* ===== Mobile sticky Donate Now ===== */}
+        <div className="don3-sticky">
+          <button type="button" className="don3-sticky-btn" onClick={openModal}>
+            <i className="fa fa-hand-holding-heart" aria-hidden="true"></i> <T d={"Donate Now"} />
           </button>
         </div>
+
+        <DonateModal open={modalOpen} onClose={() => setModalOpen(false)} payments={payments} />
       </div>
     </Slots>
   );
 }
 
 export function DonateStrip() {
+  const payments = usePayments();
+  const [modalOpen, setModalOpen] = useState(false);
   return (
     <section className="don-strip">
       <div className="container don-strip-inner">
         <div className="don-strip-text">
           <span className="don-strip-kicker"><i className="fa fa-heart" aria-hidden="true"></i> <T d={"Donate For Sight"} /></span>
           <h2><T d={"Your donation can bring back a poor patient's eyesight."} /></h2>
-          <p><T d={"Donate easily by bKash Send Money:"} /> <strong>{BKASH_NUMBER}</strong></p>
+          <p><T d={"Donate by bKash, Bank, Nagad, Rocket or Upay — tap Donate Now and choose."} /></p>
         </div>
-        <Link to="/donate" className="don-strip-btn">
+        <button type="button" className="don-strip-btn" onClick={() => setModalOpen(true)}>
           <i className="fa fa-hand-holding-heart" aria-hidden="true"></i> <T d={"Donate Now"} />
-        </Link>
+        </button>
       </div>
+      <DonateModal open={modalOpen} onClose={() => setModalOpen(false)} payments={payments} />
     </section>
   );
 }
