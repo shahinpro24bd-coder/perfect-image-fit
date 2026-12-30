@@ -3,7 +3,7 @@ import type { ContentMap } from "@/lib/content";
 import { useContentMap } from "@/lib/content-context";
 import { readLook, type Look } from "@/lib/box-look";
 import {
-  defaultActivities, defaultCouncil, defaultCounters, defaultDistricts, defaultHospitals, defaultPartners, defaultServices, defaultTotals, defaultVisitors,
+  defaultActivities, defaultCouncil, defaultCounters, defaultDistricts, defaultHospitals, defaultPartners, defaultPayments, defaultServices, defaultTotals, defaultVisitors,
   type ServiceItem,
 } from "@/lib/dus-data";
 import { withAlt, type Service } from "@/lib/site";
@@ -180,7 +180,21 @@ export const districtsList: ListDef = {
   ],
 };
 
-export const allLists = [servicesList, totalsList, countersList, hospitalsList, districtsList, activitiesList, visitorsList, partnersList, councilList];
+export const paymentsList: ListDef = {
+  name: "payments", title: "Donation payment methods", item: "method", fixed: true,
+  help: "The payment cards on the Donate page: bKash, Bank Account, Nagad, Rocket and Upay. Write the real number and the card becomes active with a copy button; leave the number empty and the card shows “Coming soon”. For the bank card also write the account name, bank and branch. Do not rename the methods.",
+  defaults: rows(defaultPayments),
+  fields: [
+    { key: "method", label: "Method (do not change)", type: "plain" },
+    { key: "accountName", label: "Account name (bank card)", type: "plain", hint: "e.g. Dristy Unnayan Sangstha" },
+    { key: "number", label: "Number / account number", type: "plain", hint: "Empty shows “Coming soon” on the Donate page" },
+    { key: "bank", label: "Bank name (bank card)", type: "plain" },
+    { key: "branch", label: "Branch name (bank card)", type: "plain" },
+    { key: "note", label: "Note under the number (optional)", type: "plain" },
+  ],
+};
+
+export const allLists = [servicesList, totalsList, countersList, hospitalsList, districtsList, activitiesList, visitorsList, partnersList, councilList, paymentsList];
 
 /** Live services (admin list or built-in), each with a usable page address. */
 export function useServices(): Service[] {

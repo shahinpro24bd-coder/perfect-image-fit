@@ -14,7 +14,7 @@ import { bn } from "@/lib/bn";
 import type { ServiceItem } from "@/lib/dus-data";
 import { galleryKey, galleryList, readList } from "@/lib/lists";
 import { ListEditor } from "@/components/admin/ListEditor";
-import { activitiesList, councilList, countersList, districtsList, hospitalsList, partnersList, servicesList, totalsList, visitorsList } from "@/lib/lists";
+import { activitiesList, councilList, countersList, districtsList, hospitalsList, partnersList, paymentsList, servicesList, totalsList, visitorsList } from "@/lib/lists";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -232,7 +232,7 @@ function AdminPage() {
         {tab === "stories" && <StoriesAdmin />}
         {tab === "documents" && <DocumentsAdmin />}
 
-        {tab === "company" && (
+        {tab === "company" && (<>
           <div className="bg-white p-4 shadow-sm">
             <h4 className="mb-4">Contact information (shown across the website)</h4>
             {settingFields.map((f) => <div key={f.label}>{pair(f.value, f.label, f.multiline ? 2 : 1)}</div>)}
@@ -249,7 +249,8 @@ function AdminPage() {
               ))}
             </div>
           </div>
-        )}
+          <div className="mt-4"><ListEditor def={paymentsList} /></div>
+        </>)}
 
         {tab === "photos" && (
           <div className="bg-white p-4 shadow-sm">

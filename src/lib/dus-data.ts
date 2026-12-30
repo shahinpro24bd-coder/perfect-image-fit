@@ -15,6 +15,20 @@ export type CouncilItem = { name: string; role: string; image: string };
 export type TotalItem = { label: string; value: string; note: string };
 export type ContactCard = { tag: string; name: string; address: string };
 export type DistrictItem = { name: string; operations: string; camps: string; patients: string; note: string };
+export type PaymentItem = { method: string; accountName: string; number: string; bank: string; branch: string; note: string };
+
+/**
+ * Donation payment methods shown on the Donate page. Only the bKash number is known
+ * (given by Shahin on 2026-12-30); the rest start empty and show "Coming soon"
+ * until the admin writes the real number in Admin → Company → Donation payment methods.
+ */
+export const defaultPayments: PaymentItem[] = [
+  { method: "bkash", accountName: "", number: "01711150748", bank: "", branch: "", note: "" },
+  { method: "bank", accountName: "", number: "", bank: "", branch: "", note: "" },
+  { method: "nagad", accountName: "", number: "", bank: "", branch: "", note: "" },
+  { method: "rocket", accountName: "", number: "", bank: "", branch: "", note: "" },
+  { method: "upay", accountName: "", number: "", bank: "", branch: "", note: "" },
+];
 
 /** All 64 districts for the home-page map. Numbers start empty — the admin fills the real counts. */
 export const defaultDistricts: DistrictItem[] = bdDistricts.map((d) => ({
