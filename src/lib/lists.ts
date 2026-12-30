@@ -3,7 +3,7 @@ import type { ContentMap } from "@/lib/content";
 import { useContentMap } from "@/lib/content-context";
 import { readLook, type Look } from "@/lib/box-look";
 import {
-  defaultActivities, defaultCouncil, defaultCounters, defaultHospitals, defaultPartners, defaultServices, defaultTotals, defaultVisitors,
+  defaultActivities, defaultCouncil, defaultCounters, defaultDistricts, defaultHospitals, defaultPartners, defaultServices, defaultTotals, defaultVisitors,
   type ServiceItem,
 } from "@/lib/dus-data";
 import { withAlt, type Service } from "@/lib/site";
@@ -17,7 +17,7 @@ export type FieldType = "text" | "long" | "plain" | "image" | "icon" | "list" | 
 export type Field = { key: string; label: string; type: FieldType; fields?: Field[]; hint?: string; more?: boolean };
 export type ListDef = {
   name: string; title: string; item: string; help: string; fields: Field[];
-  defaults: Record<string, unknown>[]; fixed?: boolean;
+  defaults: Record<string, unknown>[]; fixed?: boolean; searchable?: boolean;
 };
 
 export const listKey = (name: string) => `list:${name}`;
@@ -167,7 +167,20 @@ export const councilList: ListDef = {
   ],
 };
 
-export const allLists = [servicesList, totalsList, countersList, hospitalsList, activitiesList, visitorsList, partnersList, councilList];
+export const districtsList: ListDef = {
+  name: "districts", title: "Operations by district (map)", item: "district", fixed: true, searchable: true,
+  help: "The 64 districts on the home-page Bangladesh map. Search a district, open it, and write how many free operations, eye camps and patients DUS has done there. Empty numbers show “To be updated” on the map. Do not rename districts.",
+  defaults: rows(defaultDistricts),
+  fields: [
+    { key: "name", label: "District name (do not change)", type: "text" },
+    { key: "operations", label: "Free operations done", type: "plain", hint: "e.g. 1,250 — empty shows “To be updated”" },
+    { key: "camps", label: "Eye camps held", type: "plain", hint: "e.g. 12" },
+    { key: "patients", label: "Patients served", type: "plain", hint: "e.g. 3,400" },
+    { key: "note", label: "Note shown on the map (optional)", type: "long" },
+  ],
+};
+
+export const allLists = [servicesList, totalsList, countersList, hospitalsList, districtsList, activitiesList, visitorsList, partnersList, councilList];
 
 /** Live services (admin list or built-in), each with a usable page address. */
 export function useServices(): Service[] {

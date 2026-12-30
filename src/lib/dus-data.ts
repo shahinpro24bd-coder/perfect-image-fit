@@ -1,5 +1,6 @@
 // Built-in DUS content. Each list can be replaced from the admin panel (saved as list:<name> in site_content).
 // English text is stored here; its Bangla lives in src/lib/bn-dus.ts.
+import { bdDistricts } from "@/lib/bd-districts";
 export type ServiceItem = {
   slug: string; icon: string; image: string; title: string; summary: string; intro: string; items: string[]; cta: string;
   stats: { value: string; label: string }[]; signsTitle: string; signs: string[];
@@ -13,6 +14,12 @@ export type PartnerItem = { name: string; sub: string };
 export type CouncilItem = { name: string; role: string; image: string };
 export type TotalItem = { label: string; value: string; note: string };
 export type ContactCard = { tag: string; name: string; address: string };
+export type DistrictItem = { name: string; operations: string; camps: string; patients: string; note: string };
+
+/** All 64 districts for the home-page map. Numbers start empty — the admin fills the real counts. */
+export const defaultDistricts: DistrictItem[] = bdDistricts.map((d) => ({
+  name: d.en, operations: "", camps: "", patients: "", note: "",
+}));
 
 export const defaultServices: ServiceItem[] = [
   {

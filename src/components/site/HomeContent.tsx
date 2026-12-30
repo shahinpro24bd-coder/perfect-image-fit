@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SectionTitle } from "@/components/site/Layout";
 import { Achievements, ActivitiesCarousel, Hospitals, Partners } from "@/components/site/DusSections";
+import { DistrictMap } from "@/components/site/DistrictMap";
 import { Slots } from "@/components/site/Blocks";
 import { CtaBanner, Faq, Process, QuoteSection, ServicesGrid, WhoWeServe, WhyUs } from "@/components/site/Sections";
 
@@ -180,6 +181,7 @@ export function HomeContent() {
       <ChairmanStrip />
       <Achievements />
       <Hospitals />
+      <DistrictMap />
 
       <ServicesGrid />
       <section className="container-xxl py-5">

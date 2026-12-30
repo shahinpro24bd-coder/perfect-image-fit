@@ -14,7 +14,7 @@ import { bn } from "@/lib/bn";
 import type { ServiceItem } from "@/lib/dus-data";
 import { galleryKey, galleryList, readList } from "@/lib/lists";
 import { ListEditor } from "@/components/admin/ListEditor";
-import { activitiesList, councilList, countersList, hospitalsList, partnersList, servicesList, totalsList, visitorsList } from "@/lib/lists";
+import { activitiesList, councilList, countersList, districtsList, hospitalsList, partnersList, servicesList, totalsList, visitorsList } from "@/lib/lists";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -317,7 +317,7 @@ function AdminPage() {
         )}
 
         {tab === "services" && <ListEditor def={servicesList} />}
-        {tab === "achievements" && <><ListEditor def={totalsList} /><ListEditor def={countersList} /><ListEditor def={hospitalsList} /></>}
+        {tab === "achievements" && <><ListEditor def={totalsList} /><ListEditor def={countersList} /><ListEditor def={hospitalsList} /><ListEditor def={districtsList} /></>}
         {tab === "activities" && <ListEditor def={activitiesList} />}
         {tab === "visitors" && <ListEditor def={visitorsList} />}
         {tab === "people" && <><ListEditor def={partnersList} /><ListEditor def={councilList} /></>}

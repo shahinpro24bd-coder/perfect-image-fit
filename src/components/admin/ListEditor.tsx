@@ -189,6 +189,7 @@ export function ListEditor({ def }: { def: ListDef }) {
   const [saved, setSaved] = useState<ContentMap>({});
   const [open, setOpen] = useState(-1);
   const [more, setMore] = useState(false);
+  const [query, setQuery] = useState("");
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [galleries, setGalleries] = useState<ContentMap>({});
@@ -262,7 +263,13 @@ export function ListEditor({ def }: { def: ListDef }) {
         <button className="btn btn-primary px-4" onClick={() => void save()} disabled={!dirty || saving}>{saving ? "Saving…" : dirty ? `Save ${def.title} •` : "Saved"}</button>
       </div>
       <p className="text-muted">{def.help}</p>
-      {rows.map((r, i) => (
+      {def.searchable && (
+        <div className="mb-3" style={{ maxWidth: 420 }}>
+          <input className="form-control" type="search" value={query} onChange={(e) => setQuery(e.target.value)}
+            placeholder={`Search ${def.item} name…`} aria-label={`Search ${def.title}`} />
+        </div>
+      )}
+      {rows.map((r, i) => ({ r, i })).filter(({ r }) => !def.searchable || !query.trim() || label(r).toLowerCase().includes(query.trim().toLowerCase())).map(({ r, i }) => (
         <div className="le-item" key={i}>
           <div className="le-head">
             <span className="le-num">{i + 1}</span>
