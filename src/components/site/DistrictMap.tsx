@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { SectionTitle } from "@/components/site/Layout";
 import { BD_MAP_H, BD_MAP_W, bdDistricts, type BdDistrict } from "@/lib/bd-districts";
 import type { DistrictItem } from "@/lib/dus-data";
@@ -51,7 +51,117 @@ export function DistrictMap() {
   const stats = useMemo(() => matchDistricts(rows), [rows]);
   const [selectedId, setSelectedId] = useState("dhaka");
   const [hoverId, setHoverId] = useState<string | null>(null);
-  const [zoom, setZoom] = useState(1);
+  // Google-Maps style view: scale k + pan offset x/y (px, clamped to stage).
+  const [view, setView] = useState({ k: 1, x: 0, y: 0 });
+  const [smooth, setSmooth] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [stageSize, setStageSize] = useState({ w: 0, h: 0 });
+  const stageRef = useRef<HTMLDivElement>(null);
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const gesture = useRef<{ dist: number; view: { k: number; x: number; y: number }; mid: { x: number; y: number } } | null>(null);
+  const moved = useRef(0);
+  const lastTap = useRef(0);
+  const viewRef = useRef(view);
+  viewRef.current = view;
+
+  const clampView = (v: { k: number; x: number; y: number }) => {
+    const el = stageRef.current;
+    const k = Math.min(4, Math.max(1, v.k));
+    if (!el || k <= 1) return { k, x: 0, y: 0 };
+    const r = el.getBoundingClientRect();
+    return { k, x: Math.min(0, Math.max(r.width * (1 - k), v.x)), y: Math.min(0, Math.max(r.height * (1 - k), v.y)) };
+  };
+  const zoomAt = (cx: number, cy: number, factor: number, animate = false) => {
+    setSmooth(animate);
+    setView((v) => {
+      const k = Math.min(4, Math.max(1, v.k * factor));
+      const s = k / v.k;
+      return clampView({ k, x: cx - (cx - v.x) * s, y: cy - (cy - v.y) * s });
+    });
+  };
+  const zoomCenter = (factor: number) => {
+    const r = stageRef.current?.getBoundingClientRect();
+    if (r) zoomAt(r.width / 2, r.height / 2, factor, true);
+  };
+  const resetView = () => { setSmooth(true); setView({ k: 1, x: 0, y: 0 }); };
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      const r = el.getBoundingClientRect();
+      setStageSize({ w: r.width, h: r.height });
+      setView((v) => clampView(v));
+    });
+    ro.observe(el);
+    // Ctrl/⌘ + wheel (and trackpad pinch) zooms to cursor; plain wheel scrolls page.
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0022));
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => { ro.disconnect(); el.removeEventListener("wheel", onWheel); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const localPos = (e: React.PointerEvent) => {
+    const r = stageRef.current!.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  const onPointerDown = (e: React.PointerEvent) => {
+    (e.target as Element).setPointerCapture?.(e.pointerId);
+    pointers.current.set(e.pointerId, localPos(e));
+    moved.current = 0;
+    setSmooth(false);
+    if (pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()] as [{ x: number; y: number }, { x: number; y: number }];
+      gesture.current = { dist: Math.hypot(a.x - b.x, a.y - b.y), view: viewRef.current, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
+      setHoverId(null);
+    }
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const prev = pointers.current.get(e.pointerId);
+    if (!prev) return;
+    const pos = localPos(e);
+    pointers.current.set(e.pointerId, pos);
+    if (pointers.current.size === 2 && gesture.current) {
+      const [a, b] = [...pointers.current.values()] as [{ x: number; y: number }, { x: number; y: number }];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const g = gesture.current;
+      const k = Math.min(4, Math.max(1, g.view.k * (dist / Math.max(1, g.dist))));
+      const s = k / g.view.k;
+      moved.current = 99;
+      setDragging(true);
+      setView(clampView({ k, x: mid.x - (g.mid.x - g.view.x) * s, y: mid.y - (g.mid.y - g.view.y) * s }));
+      return;
+    }
+    const dx = pos.x - prev.x, dy = pos.y - prev.y;
+    moved.current += Math.abs(dx) + Math.abs(dy);
+    if (moved.current > 6) { setDragging(true); setHoverId(null); }
+    if (viewRef.current.k > 1 && (dx || dy)) {
+      setView((v) => clampView({ ...v, x: v.x + dx, y: v.y + dy }));
+    }
+  };
+  const endPointer = (e: React.PointerEvent) => {
+    const wasPinch = pointers.current.size >= 2;
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size < 2) gesture.current = null;
+    if (pointers.current.size === 0) {
+      setDragging(false);
+      // Double-tap zoom (touch), without fighting district tap-select.
+      if (e.pointerType === "touch" && !wasPinch && moved.current <= 6) {
+        const now = Date.now();
+        if (now - lastTap.current < 320) {
+          const pos = localPos(e);
+          if (viewRef.current.k >= 2.4) resetView(); else zoomAt(pos.x, pos.y, 1.9, true);
+          lastTap.current = 0;
+        } else lastTap.current = now;
+      }
+    }
+  };
 
   const ops = (d: BdDistrict) => districtNumber(stats.get(d.id)?.operations ?? "");
   const maxOps = Math.max(0, ...bdDistricts.map((d) => ops(d) ?? 0));
@@ -97,16 +207,32 @@ export function DistrictMap() {
           <div className="col-lg-7">
             <div className="bdmap-card">
               <div className="bdmap-zoom" role="group" aria-label={tr("Map zoom")}>
-                <button type="button" aria-label={tr("Zoom in")} disabled={zoom >= 2.6} onClick={() => setZoom((z) => Math.min(2.6, +(z + 0.4).toFixed(2)))}><i className="fa fa-plus"></i></button>
-                <button type="button" aria-label={tr("Zoom out")} disabled={zoom <= 1} onClick={() => setZoom((z) => Math.max(1, +(z - 0.4).toFixed(2)))}><i className="fa fa-minus"></i></button>
-                <button type="button" aria-label={tr("Reset map")} disabled={zoom === 1} onClick={() => setZoom(1)}><i className="fa fa-compress"></i></button>
+                <button type="button" aria-label={tr("Zoom in")} disabled={view.k >= 4} onClick={() => zoomCenter(1.5)}><i className="fa fa-plus"></i></button>
+                <button type="button" aria-label={tr("Zoom out")} disabled={view.k <= 1} onClick={() => zoomCenter(1 / 1.5)}><i className="fa fa-minus"></i></button>
+                <button type="button" aria-label={tr("Reset map")} disabled={view.k === 1 && view.x === 0 && view.y === 0} onClick={resetView}><i className="fa fa-compress"></i></button>
               </div>
-              <div className="bdmap-stage">
+              <div
+                ref={stageRef}
+                className={`bdmap-stage${dragging ? " is-dragging" : ""}`}
+                style={{ touchAction: view.k > 1.01 ? "none" : "pan-y" }}
+                onPointerDown={onPointerDown} onPointerMove={onPointerMove}
+                onPointerUp={endPointer} onPointerCancel={endPointer}
+                onClickCapture={(e) => { if (moved.current > 7) { e.preventDefault(); e.stopPropagation(); } }}
+                onDoubleClick={(e) => {
+                  const r = stageRef.current!.getBoundingClientRect();
+                  if (e.shiftKey || viewRef.current.k >= 3.4) resetView();
+                  else zoomAt(e.clientX - r.left, e.clientY - r.top, 1.8, true);
+                }}
+                onMouseLeave={() => setHoverId(null)}
+              >
                 <svg
                   className="bdmap-svg" viewBox={`0 0 ${BD_MAP_W} ${BD_MAP_H}`} role="group"
                   aria-label={tr("Map of Bangladesh with 64 districts")}
-                  style={{ transform: `scale(${zoom})`, transformOrigin: `${(active.cx / BD_MAP_W) * 100}% ${(active.cy / BD_MAP_H) * 100}%` }}
-                  onMouseLeave={() => setHoverId(null)}
+                  style={{
+                    transform: `translate(${view.x}px, ${view.y}px) scale(${view.k})`,
+                    transformOrigin: "0 0",
+                    transition: smooth ? "transform .35s ease" : "none",
+                  }}
                 >
                   {bdDistricts.map((d) => (
                     <path
@@ -130,12 +256,16 @@ export function DistrictMap() {
                     </text>
                   ))}
                 </svg>
-                {hoverId && (
-                  <div className="bdmap-tip" style={{ left: `${(active.cx / BD_MAP_W) * 100}%`, top: `${(active.cy / BD_MAP_H) * 100}%` }}>
+                {hoverId && !dragging && (
+                  <div className="bdmap-tip" style={{
+                    left: view.x + view.k * (active.cx / BD_MAP_W) * stageSize.w,
+                    top: view.y + view.k * (active.cy / BD_MAP_H) * stageSize.h,
+                  }}>
                     <strong>{name(active)}</strong>
                     <span>{ops(active) === null ? tr("To be updated") : `${tr((ops(active) ?? 0).toLocaleString("en-US"))} ${tr("free operations")}`}</span>
                   </div>
                 )}
+                <div className="bdmap-move-hint"><i className="fa fa-arrows-up-down-left-right"></i><T d="Drag to move · Ctrl + scroll or pinch to zoom" /></div>
               </div>
               <div className="bdmap-legend">
                 {DIVISIONS.map((div) => (

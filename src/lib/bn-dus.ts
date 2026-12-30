@@ -24,6 +24,7 @@ export const bnDus: Record<string, string> = {
   "Zoom in": "বড় করুন",
   "Zoom out": "ছোট করুন",
   "Reset map": "ম্যাপ আগের মতো করুন",
+  "Drag to move · Ctrl + scroll or pinch to zoom": "ড্র্যাগ করে ম্যাপ ঘোরান · Ctrl + স্ক্রল বা পিঞ্চে জুম",
   "Dhaka Division": "ঢাকা বিভাগ",
   "Chattogram Division": "চট্টগ্রাম বিভাগ",
   "Khulna Division": "খুলনা বিভাগ",
