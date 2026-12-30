@@ -35,7 +35,14 @@ export function matchDistricts(rows: DistrictItem[]): Map<string, DistrictItem> 
   return out;
 }
 
-const SHADES = ["#cfe6fa", "#a9d0f5", "#74b3ec", "#3f8ede", "#1a6fd1", "#0b4f9e"];
+// Printed-atlas colours: one hue family per division, shade varies per district
+// so neighbours stay distinct. Operations deepen the district colour + add a dot.
+const DIVISION_HUES: Record<string, [number, number]> = {
+  Rangpur: [105, 45], Rajshahi: [32, 85], Khulna: [172, 45], Barishal: [335, 65],
+  Dhaka: [47, 85], Mymensingh: [268, 45], Sylhet: [205, 65], Chattogram: [6, 70],
+};
+export const DIVISIONS = Object.keys(DIVISION_HUES);
+const shadeIndex = new Map(bdDistricts.map((d, i) => [d.id, (i * 0.6180339887) % 1]));
 
 export function DistrictMap() {
   const tr = useT();
@@ -56,9 +63,11 @@ export function DistrictMap() {
   const activeStats = stats.get(active.id);
   const name = (d: BdDistrict) => (lang === "bn" ? d.bn : d.en);
   const fill = (d: BdDistrict) => {
+    const [hue, sat] = DIVISION_HUES[d.division] ?? [205, 60];
     const v = ops(d);
-    if (!v || maxOps === 0) return "#e3effb";
-    return SHADES[Math.min(SHADES.length - 1, Math.floor(Math.sqrt(v / maxOps) * SHADES.length))]!;
+    const depth = v && maxOps > 0 ? Math.sqrt(v / maxOps) * 20 : 0;
+    const light = 74 - (shadeIndex.get(d.id) ?? 0) * 13 - depth;
+    return `hsl(${hue} ${Math.min(88, sat + depth)}% ${Math.max(42, light)}%)`;
   };
   const labelSize = (d: BdDistrict) => Math.max(7.5, Math.min(13, (d.size * 2.75) / Math.max(4, name(d).length)));
   // Hand nudges so crowded central labels never sit on top of each other.
@@ -110,6 +119,10 @@ export function DistrictMap() {
                       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedId(d.id); } }}
                     />
                   ))}
+                  {bdDistricts.filter((d) => (ops(d) ?? 0) > 0).map((d) => (
+                    <circle key={`ops-${d.id}`} cx={d.cx + (NUDGE[d.id]?.[0] ?? 0)} cy={d.cy + (NUDGE[d.id]?.[1] ?? 0) + labelSize(d) * 0.95}
+                      r={4.6} className="bdmap-ops-dot" />
+                  ))}
                   {bdDistricts.map((d) => (
                     <text key={`label-${d.id}`} x={d.cx + (NUDGE[d.id]?.[0] ?? 0)} y={d.cy + (NUDGE[d.id]?.[1] ?? 0)} textAnchor="middle" dominantBaseline="middle"
                       className={`bdmap-label${d.id === active.id ? " is-active" : ""}`} fontSize={labelSize(d)}>
@@ -125,12 +138,13 @@ export function DistrictMap() {
                 )}
               </div>
               <div className="bdmap-legend">
-                <span className="bdmap-legend-none"><i></i><T d="No data yet" /></span>
-                <span className="bdmap-legend-scale">
-                  <T d="Fewer operations" />
-                  <i style={{ background: `linear-gradient(90deg, ${SHADES.join(", ")})` }}></i>
-                  <T d="More operations" />
-                </span>
+                {DIVISIONS.map((div) => (
+                  <span key={div} className="bdmap-legend-div">
+                    <i style={{ background: `hsl(${DIVISION_HUES[div]![0]} ${DIVISION_HUES[div]![1]}% 68%)` }}></i>
+                    <T d={`${div} Division`} />
+                  </span>
+                ))}
+                <span className="bdmap-legend-ops"><i></i><T d="Operations recorded" /></span>
               </div>
             </div>
           </div>

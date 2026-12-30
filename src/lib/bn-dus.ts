@@ -11,6 +11,7 @@ export const bnDus: Record<string, string> = {
   "No data yet": "এখনো তথ্য নেই",
   "Fewer operations": "কম অপারেশন",
   "More operations": "বেশি অপারেশন",
+  "Operations recorded": "অপারেশনের তথ্য আছে",
   "Operations on this map": "এই ম্যাপে অপারেশন",
   "Districts on this map": "এই ম্যাপে জেলা",
   "Districts with DUS work recorded": "ডাসের কাজের তথ্য থাকা জেলা",
