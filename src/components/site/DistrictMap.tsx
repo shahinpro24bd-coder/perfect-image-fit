@@ -60,7 +60,12 @@ export function DistrictMap() {
     if (!v || maxOps === 0) return "#e3effb";
     return SHADES[Math.min(SHADES.length - 1, Math.floor(Math.sqrt(v / maxOps) * SHADES.length))]!;
   };
-  const labelSize = (d: BdDistrict) => Math.max(7.5, Math.min(13.5, (d.size * 3) / Math.max(4, name(d).length)));
+  const labelSize = (d: BdDistrict) => Math.max(7.5, Math.min(13, (d.size * 2.75) / Math.max(4, name(d).length)));
+  // Hand nudges so crowded central labels never sit on top of each other.
+  const NUDGE: Record<string, [number, number]> = {
+    chapainawabganj: [42, 0], dhaka: [-8, -15], narayanganj: [18, 9], habiganj: [-12, -4],
+    moulvibazar: [16, 10], shariatpur: [-14, -3], chandpur: [16, 4], munshiganj: [12, 12], faridpur: [-10, 2],
+  };
   const statBox = (label: string, value: string | undefined, icon: string) => {
     const n = districtNumber(value ?? "");
     return (
@@ -106,7 +111,7 @@ export function DistrictMap() {
                     />
                   ))}
                   {bdDistricts.map((d) => (
-                    <text key={`label-${d.id}`} x={d.cx} y={d.cy} textAnchor="middle" dominantBaseline="middle"
+                    <text key={`label-${d.id}`} x={d.cx + (NUDGE[d.id]?.[0] ?? 0)} y={d.cy + (NUDGE[d.id]?.[1] ?? 0)} textAnchor="middle" dominantBaseline="middle"
                       className={`bdmap-label${d.id === active.id ? " is-active" : ""}`} fontSize={labelSize(d)}>
                       {name(d)}
                     </text>
